@@ -3,7 +3,7 @@ import { Landmark, ShieldCheck, Activity, Menu, User, Bell, Database, LogOut } f
 
 export default function Navbar({ onToggleSidebar, activeTab, currentUser, onLogout }) {
   const isOfficer = currentUser?.role === 'Officer';
-  const roleBadge = isOfficer ? 'Government Officer' : 'Administrator';
+  const roleBadge = currentUser ? (isOfficer ? 'Government Officer' : 'Administrator') : 'Guest';
 
   return (
     <header className="h-16 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-40 shadow-sm">
@@ -56,15 +56,15 @@ export default function Navbar({ onToggleSidebar, activeTab, currentUser, onLogo
         {/* User Profile Badge */}
         <div className="flex items-center gap-2.5 pl-2 border-l border-slate-200">
           <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-700 flex items-center justify-center text-white text-xs font-semibold shadow-inner border border-blue-400/30">
-            {currentUser?.name?.split(' ').map((n) => n[0]).join('').slice(0, 2) || (currentUser?.username?.slice(0, 2).toUpperCase()) || 'AD'}
+            {currentUser?.name?.split(' ').map((n) => n[0]).join('').slice(0, 2) || (currentUser?.username?.slice(0, 2).toUpperCase()) || 'GU'}
           </div>
           <div className="hidden sm:block text-left">
             <div className="text-xs font-semibold text-slate-800 leading-tight">
-              {currentUser?.name || currentUser?.full_name || currentUser?.username || 'Administrator'}
+              {currentUser?.name || currentUser?.full_name || currentUser?.username || 'Unauthenticated'}
             </div>
             <div className="flex items-center gap-1.5 mt-0.5">
               <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded font-mono ${
-                isOfficer ? 'bg-blue-50 text-blue-700 border border-blue-200' : 'bg-amber-50 text-amber-700 border border-amber-200'
+                !currentUser ? 'bg-slate-50 text-slate-600 border border-slate-200' : isOfficer ? 'bg-blue-50 text-blue-700 border border-blue-200' : 'bg-amber-50 text-amber-700 border border-amber-200'
               }`}>
                 {roleBadge}
               </span>
@@ -72,7 +72,7 @@ export default function Navbar({ onToggleSidebar, activeTab, currentUser, onLogo
           </div>
 
           {/* Logout Button */}
-          {onLogout && (
+          {currentUser && onLogout && (
             <button
               onClick={onLogout}
               title="Logout session"

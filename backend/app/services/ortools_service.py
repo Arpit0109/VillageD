@@ -21,6 +21,7 @@ from optimization.objective import (
     compute_benefit_cost_ratio,
     DEFAULT_SECTOR_WEIGHTS,
     DEFAULT_OBJECTIVE_WEIGHTS,
+    normalize_sector,
 )
 from optimization.budget_optimizer import STANDARD_PROJECT_CATALOGUE
 
@@ -100,27 +101,31 @@ class ORToolsServiceWrapper:
         if village_id is not None:
             query = query.filter(Project.village_id == village_id)
 
-        if taluka_filter and taluka_filter != "All":
-            query = query.join(Project.village).filter(Village.sub_district == taluka_filter)
+        if taluka_filter and taluka_filter.strip().lower() != "all":
+            from sqlalchemy import func
+            query = query.join(Project.village).filter(func.lower(func.trim(Village.sub_district)) == taluka_filter.strip().lower())
 
-        if sector_filter and sector_filter != "All":
-            query = query.filter(Project.sector.ilike(f"%{sector_filter.strip()}%"))
+        if sector_filter and normalize_sector(sector_filter) != "all":
+            sector_key = normalize_sector(sector_filter)
+            aliases = {"healthcare": ["healthcare", "health"], "electricity": ["electricity", "power"]}.get(sector_key, [sector_key])
+            from sqlalchemy import func
+            query = query.filter(func.lower(func.trim(Project.sector)).in_(aliases))
 
         db_projects = query.all()
 
         if not db_projects:
             # Fallback to standard catalogue if database table has no matching rows
-            logger.info("No matching projects in database, using standard catalogue fallback.")
+            logger.info("No matching projects in database.")
             return []
 
         candidates: List[Dict[str, Any]] = []
         for p in db_projects:
             # Discard projects with invalid or negative cost
             cost_inr = float(p.estimated_cost or 0.0)
-            if cost_inr <= 0:
+            if not math.isfinite(cost_inr) or cost_inr <= 0:
                 continue
 
-            cost_lakhs = round(cost_inr / 100000.0, 2)
+            cost_lakhs = cost_inr / 100000.0
             p_priority = int(p.priority if p.priority is not None else 3)
             p_score = float(p.priority_score if p.priority_score is not None else p_priority * 20.0)
             
@@ -136,7 +141,7 @@ class ORToolsServiceWrapper:
 
             beneficiaries = int(p.beneficiaries_count or 0)
             if beneficiaries == 0 and p.village and p.village.demographics:
-                beneficiaries = p.village.demographics.population_total or 500
+                beneficiaries = p.village.demographics.population_total or 0
 
             candidates.append({
                 "id": p.id,
@@ -174,31 +179,53 @@ class ORToolsServiceWrapper:
                 4. Sum( x_i ) <= max_projects (if specified)
         """
         start_time = time.time()
-        budget_lakhs = float(req.budget_lakhs or (req.total_budget_lakhs if req.total_budget_lakhs is not None else 50.0))
-        budget_inr = float(req.budget_inr or (budget_lakhs * 100000.0))
+        budget_inr = float(req.budget_inr if req.budget_inr is not None else 5000000.0)
+        budget_lakhs = budget_inr / 100000.0
 
         # 1. Fetch Candidate Projects
         candidate_projects: List[Dict[str, Any]] = []
-        if req.projects:
-            candidate_projects = list(req.projects)
-        elif db:
+        if req.projects is not None:
+            candidate_projects = [dict(p) for p in req.projects]
+        elif db is not None:
             candidate_projects = self.load_candidate_projects_from_db(
-                db=db,
-                village_id=req.village_id,
-                taluka_filter=req.taluka_filter,
-                sector_filter=req.sector_filter,
-                min_priority=req.min_priority,
+                db=db, village_id=req.village_id, taluka_filter=req.taluka_filter,
+                sector_filter=req.sector_filter, min_priority=req.min_priority,
             )
+        else:
+            candidate_projects = [dict(p) for p in STANDARD_PROJECT_CATALOGUE]
 
-        if not candidate_projects:
-            # Fallback to standard catalogue if no DB projects
-            candidate_projects = list(STANDARD_PROJECT_CATALOGUE)
-            if req.taluka_filter and req.taluka_filter != "All":
-                candidate_projects = [p for p in candidate_projects if p.get("taluka", "").lower() == req.taluka_filter.lower()]
-            if req.sector_filter and req.sector_filter != "All":
-                candidate_projects = [p for p in candidate_projects if p.get("sector", "").lower() == req.sector_filter.lower()]
-            if req.min_priority is not None:
-                candidate_projects = [p for p in candidate_projects if p.get("priority_score", 50.0) >= req.min_priority or p.get("priority", 3) >= req.min_priority]
+        # Enforce scope for custom or catalogue candidates too; never substitute
+        # unrelated sample projects when a database query returns no matches.
+        candidates = []
+        seen = set()
+        for p in candidate_projects:
+            if req.village_id is not None and str(p.get("village_id")) != str(req.village_id):
+                continue
+            if req.taluka_filter and req.taluka_filter.lower() != "all" and str(p.get("taluka", "")).lower() != req.taluka_filter.lower():
+                continue
+            if req.sector_filter and normalize_sector(req.sector_filter) != "all" and normalize_sector(p.get("sector")) != normalize_sector(req.sector_filter):
+                continue
+            if p.get("id") is None:
+                raise ValueError("Every project must have an id")
+            pid = str(p["id"])
+            if pid in seen:
+                raise ValueError(f"Duplicate project ID: {pid}")
+            seen.add(pid)
+            cost_inr = float(p["estimated_cost_inr"]) if p.get("estimated_cost_inr") is not None else float(p["estimated_cost"]) * 100000.0
+            if not math.isfinite(cost_inr) or cost_inr <= 0:
+                raise ValueError(f"Invalid cost for project {pid}")
+            p["estimated_cost_inr"] = cost_inr
+            p["estimated_cost"] = cost_inr / 100000.0
+            p["priority"] = int(p.get("priority") if p.get("priority") is not None else 3)
+            p["priority_score"] = float(p.get("priority_score") if p.get("priority_score") is not None else p["priority"] * 20.0)
+            p["expected_impact"] = float(p.get("expected_impact") if p.get("expected_impact") is not None else 75.0)
+            p["estimated_beneficiaries"] = max(0, int(p.get("estimated_beneficiaries") or 0))
+            p["dependencies"] = _parse_dependencies(p.get("dependencies"))
+            threshold = req.min_priority
+            passed = threshold is None or (p["priority"] if threshold <= 5 else p["priority_score"]) >= threshold
+            p["priority_filter_passed"] = bool(p.get("priority_filter_passed", True)) and passed
+            candidates.append(p)
+        candidate_projects = candidates
 
         # 2. Sector Weights
         weights_dict = dict(DEFAULT_SECTOR_WEIGHTS)
@@ -208,9 +235,9 @@ class ORToolsServiceWrapper:
                 "Water": sw.water,
                 "Roads": sw.roads,
                 "Sanitation": sw.sanitation,
-                "Healthcare": sw.healthcare or sw.health or 0.17,
+                "Healthcare": sw.health if sw.health is not None else (sw.healthcare if sw.healthcare is not None else 0.17),
                 "Education": sw.education,
-                "Electricity": sw.electricity or sw.power or 0.10,
+                "Electricity": sw.power if sw.power is not None else (sw.electricity if sw.electricity is not None else 0.10),
             }
 
         # 3. Special Case: Zero Budget or No Candidate Projects
@@ -235,7 +262,7 @@ class ORToolsServiceWrapper:
                 remaining_budget_inr=max(0.0, budget_inr),
                 total_beneficiaries=0,
                 objective_value=0.0,
-                solver_status="OPTIMAL" if budget_lakhs == 0 else "INFEASIBLE",
+                solver_status="OPTIMAL",
                 execution_time_ms=exec_time,
                 db=db
             )
@@ -253,6 +280,8 @@ class ORToolsServiceWrapper:
         if not solver:
             raise RuntimeError("Unable to initialize Google OR-Tools CBC/SCIP mathematical solver.")
 
+        solver.SetTimeLimit(30000)
+
         # 6. Decision Variables: x_i in {0, 1}
         variables: Dict[str, pywraplp.Variable] = {}
         for p in candidate_projects:
@@ -261,10 +290,10 @@ class ORToolsServiceWrapper:
 
         # 7. Add Constraints
         # A. Budget Ceiling Constraint: Sum( cost_i * x_i ) <= budget_lakhs
-        budget_constraint = solver.Constraint(0.0, float(budget_lakhs), "Total_Budget_Ceiling")
+        budget_constraint = solver.Constraint(0.0, float(budget_inr), "Total_Budget_Ceiling")
         for p in candidate_projects:
             pid = str(p["id"])
-            budget_constraint.SetCoefficient(variables[pid], float(p["estimated_cost"]))
+            budget_constraint.SetCoefficient(variables[pid], float(p["estimated_cost_inr"]))
 
         # B. Eligibility & Completed Constraint:
         # Projects not eligible or already completed must have x_i == 0
@@ -279,18 +308,40 @@ class ORToolsServiceWrapper:
                 c = solver.Constraint(0.0, 0.0, f"Ineligible_Or_Completed_{pid}")
                 c.SetCoefficient(variables[pid], 1.0)
 
-        # C. Prerequisite Dependencies: x_B <= x_A  <=> x_B - x_A <= 0
+        # Completed prerequisites are already satisfied. Missing or filtered-out
+        # prerequisites cannot be silently ignored.
+        completed_ids = {str(p["id"]) for p in candidate_projects if str(p.get("status") or "").lower() == "completed"}
+        if req.enforce_dependencies and db is not None and req.projects is None:
+            dependency_ids = {d for p in candidate_projects for d in p["dependencies"]}
+            if dependency_ids:
+                rows = db.query(Project.id).filter(Project.id.in_(dependency_ids), Project.status.ilike("completed")).all()
+                completed_ids.update(str(row[0]) for row in rows)
         if req.enforce_dependencies:
-            project_id_set = {str(p["id"]) for p in candidate_projects}
             for p in candidate_projects:
                 b_id = str(p["id"])
-                deps = p.get("dependencies", []) or []
-                for a_id_raw in deps:
-                    a_id = str(a_id_raw)
-                    if b_id in variables and a_id in variables and a_id in project_id_set:
-                        dep_c = solver.Constraint(-solver.infinity(), 0.0, f"Dep_{b_id}_needs_{a_id}")
-                        dep_c.SetCoefficient(variables[b_id], 1.0)
-                        dep_c.SetCoefficient(variables[a_id], -1.0)
+                for a_id in set(map(str, p["dependencies"])):
+                    if a_id == b_id or a_id in completed_ids:
+                        continue
+                    if a_id in variables:
+                        constraint = solver.Constraint(-solver.infinity(), 0.0, f"Dep_{b_id}_needs_{a_id}")
+                        constraint.SetCoefficient(variables[b_id], 1.0)
+                        constraint.SetCoefficient(variables[a_id], -1.0)
+                    else:
+                        variables[b_id].SetBounds(0.0, 0.0)
+
+        # At most one project per village/sector if requested.
+        groups = {}
+        if req.enforce_mutual_exclusion:
+            for p in candidate_projects:
+                village = p.get("village_id")
+                if village is None:
+                    village = (p.get("taluka"), p.get("village_name"))
+                key = (village, normalize_sector(p.get("sector")))
+                groups.setdefault(key, []).append(str(p["id"]))
+            for index, ids in enumerate(groups.values()):
+                constraint = solver.Constraint(0.0, 1.0, f"Village_Sector_{index}")
+                for pid in ids:
+                    constraint.SetCoefficient(variables[pid], 1.0)
 
         # D. Optional Maximum Project Count Constraint: Sum( x_i ) <= max_projects
         if req.max_projects is not None and req.max_projects > 0:
@@ -342,11 +393,11 @@ class ORToolsServiceWrapper:
 
             # Second pass: determine precise rejection reasons for unselected projects
             remaining_after_selected = max(0.0, budget_lakhs - total_cost_lakhs)
-            selected_ids = {p["id"] for p in selected}
+            selected_ids = {str(p["id"]) for p in selected}
 
             for p in candidate_projects:
                 pid = str(p["id"])
-                if p["id"] in selected_ids:
+                if pid in selected_ids:
                     continue
 
                 p_copy = dict(p)
@@ -358,15 +409,17 @@ class ORToolsServiceWrapper:
                     reason = f"Priority filter: Priority does not meet minimum threshold ({req.min_priority})"
                 elif not p.get("is_eligible", True):
                     reason = "Not eligible: Marked ineligible due to technical or environmental status"
-                elif p.get("dependencies") and any(d not in selected_ids for d in p["dependencies"]):
-                    unmet = [d for d in p["dependencies"] if d not in selected_ids]
+                elif req.enforce_dependencies and any(str(d) != pid and str(d) not in selected_ids | completed_ids for d in p["dependencies"]):
+                    unmet = [d for d in p["dependencies"] if str(d) != pid and str(d) not in selected_ids | completed_ids]
                     reason = f"Prerequisite dependency: Required project #{unmet[0]} not selected"
+                elif req.enforce_mutual_exclusion and any(pid in ids and selected_ids.intersection(ids) for ids in groups.values()):
+                    reason = "Mutual exclusion: Another project in this village and sector was selected"
                 elif req.max_projects is not None and len(selected) >= req.max_projects:
                     reason = f"Max project count: Portfolio reached limit of {req.max_projects} projects"
                 elif float(p["estimated_cost"]) > remaining_after_selected:
                     reason = f"Budget constraint: Project cost (₹{p['estimated_cost']}L) exceeds remaining fiscal envelope (₹{round(remaining_after_selected, 2)}L)"
                 else:
-                    reason = "Budget constraint: Sub-optimal benefit-cost ratio compared to selected alternatives"
+                    reason = "Not selected in the solver portfolio (objective trade-off or equivalent solution)"
 
                 p_copy["rejection_reason"] = reason
                 rejected.append(p_copy)
@@ -378,9 +431,10 @@ class ORToolsServiceWrapper:
                 p_copy["rejection_reason"] = f"Solver status: {solver_status}"
                 rejected.append(p_copy)
 
-        remaining_budget_lakhs = max(0.0, round(budget_lakhs - total_cost_lakhs, 2))
-        total_cost_inr = round(total_cost_lakhs * 100000.0, 2)
-        remaining_budget_inr = round(remaining_budget_lakhs * 100000.0, 2)
+        total_cost_inr = round(sum(float(p["estimated_cost_inr"]) for p in selected), 2)
+        remaining_budget_inr = max(0.0, round(budget_inr - total_cost_inr, 2))
+        total_cost_lakhs = total_cost_inr / 100000.0
+        remaining_budget_lakhs = remaining_budget_inr / 100000.0
         exec_time = round((time.time() - start_time) * 1000, 2)
 
         return self._build_response_payload(
@@ -389,7 +443,7 @@ class ORToolsServiceWrapper:
             budget_lakhs=budget_lakhs,
             selected=selected,
             rejected=rejected,
-            total_cost_lakhs=round(total_cost_lakhs, 2),
+            total_cost_lakhs=total_cost_lakhs,
             total_cost_inr=total_cost_inr,
             remaining_budget_lakhs=remaining_budget_lakhs,
             remaining_budget_inr=remaining_budget_inr,
@@ -428,7 +482,7 @@ class ORToolsServiceWrapper:
         beneficiaries_by_sector: Dict[str, int] = {}
         for p in selected:
             sec = p.get("sector", "Other")
-            sector_breakdown[sec] = round(sector_breakdown.get(sec, 0.0) + float(p["estimated_cost"]), 2)
+            sector_breakdown[sec] = sector_breakdown.get(sec, 0.0) + float(p["estimated_cost"])
             beneficiaries_by_sector[sec] = beneficiaries_by_sector.get(sec, 0) + int(p.get("estimated_beneficiaries", 0))
 
         # Rejected cost
@@ -457,10 +511,12 @@ class ORToolsServiceWrapper:
         # Build legacy village allocations
         allocations: List[VillageAllocation] = []
         for p in selected:
+            if p.get("village_id") is None:
+                continue
             allocations.append(
                 VillageAllocation(
                     village_id=p.get("village_id", 1),
-                    village_code=f"V{p.get('village_id', 1):04d}",
+                    village_code=f"V{int(p['village_id']):04d}",
                     village_name=p.get("village_name", "Nagpur Village"),
                     taluka_name=p.get("taluka", "Nagpur Rural"),
                     population=p.get("estimated_beneficiaries", 1000),
@@ -474,7 +530,7 @@ class ORToolsServiceWrapper:
 
         result_id = None
         # Database persistence
-        if db and req.save_to_db:
+        if db is not None and req.save_to_db:
             try:
                 opt_record = OptimizationResult(
                     run_id=run_id,
@@ -499,7 +555,7 @@ class ORToolsServiceWrapper:
                 # Save selected projects junction records
                 for rank, p in enumerate(selected, start=1):
                     p_id = p.get("id")
-                    if p_id:
+                    if p_id and req.projects is None:
                         # Verify project exists in DB
                         exists = db.query(Project).filter(Project.id == p_id).first()
                         if exists:
@@ -516,7 +572,8 @@ class ORToolsServiceWrapper:
                 result_id = opt_record.id
             except Exception as e:
                 db.rollback()
-                logger.error(f"Failed to persist optimization result to database: {e}")
+                logger.exception("Failed to persist optimization result to database")
+                raise RuntimeError("Could not save optimization result") from e
 
         return {
             "result_id": result_id,
@@ -547,7 +604,6 @@ class ORToolsServiceWrapper:
             # Compatibility
             "total_budget_lakhs": budget_lakhs,
             "total_allocated_lakhs": total_cost_lakhs,
-            "remaining_budget_lakhs": remaining_budget_lakhs,
             "taluka_filter": req.taluka_filter or "All",
             "villages_funded_count": len({p.get("village_id") for p in selected if p.get("village_id")}),
             "total_beneficiaries": total_beneficiaries,

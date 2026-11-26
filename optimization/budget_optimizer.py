@@ -406,8 +406,19 @@ class BudgetOptimizer:
         self,
         taluka_filter: Optional[str] = None,
         sector_filter: Optional[str] = None,
+        db=None,
     ) -> List[Dict[str, Any]]:
         """Returns filtered project catalogue."""
+        if db is not None:
+            # Import lazily to avoid the service -> catalogue circular import.
+            from backend.app.services.ortools_service import ortools_optimizer
+
+            return ortools_optimizer.load_candidate_projects_from_db(
+                db=db,
+                taluka_filter=taluka_filter,
+                sector_filter=sector_filter,
+            )
+
         items = list(STANDARD_PROJECT_CATALOGUE)
 
         if taluka_filter and taluka_filter != "All":
@@ -624,6 +635,19 @@ class BudgetOptimizer:
 
 # Singleton instance
 ortools_budget_optimizer = BudgetOptimizer()
+
+# Newer code used this descriptive name.  Keep both names bound to the same
+# implementation so old services and new imports retain the direct, lakh-based
+# optimizer contract.
+ORToolsBudgetOptimizer = BudgetOptimizer
+
+__all__ = [
+    "BudgetOptimizer",
+    "ORToolsBudgetOptimizer",
+    "ortools_budget_optimizer",
+    "STANDARD_PROJECT_CATALOGUE",
+    "NAGPUR_TALUKAS",
+]
 
 
 if __name__ == "__main__":

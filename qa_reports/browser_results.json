@@ -1,0 +1,112 @@
+{
+  "results": [
+    {
+      "feature": "Unauthenticated landing",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "feature": "Administrator login",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "feature": "Village Directory",
+      "status": "PASS",
+      "detail": "Page rendered"
+    },
+    {
+      "feature": "Population Analytics",
+      "status": "PASS",
+      "detail": "Page rendered"
+    },
+    {
+      "feature": "Village Amenities",
+      "status": "PASS",
+      "detail": "Page rendered"
+    },
+    {
+      "feature": "AI Priority Analysis",
+      "status": "PASS",
+      "detail": "Page rendered"
+    },
+    {
+      "feature": "SHAP Explainability",
+      "status": "PASS",
+      "detail": "Page rendered"
+    },
+    {
+      "feature": "GIS Hotspot Map",
+      "status": "PASS",
+      "detail": "Page rendered"
+    },
+    {
+      "feature": "Project Management",
+      "status": "PASS",
+      "detail": "Page rendered"
+    },
+    {
+      "feature": "Budget Optimization",
+      "status": "PASS",
+      "detail": "Page rendered"
+    },
+    {
+      "feature": "What-If Simulator",
+      "status": "PASS",
+      "detail": "Page rendered"
+    },
+    {
+      "feature": "Complaints Management",
+      "status": "PASS",
+      "detail": "Page rendered"
+    },
+    {
+      "feature": "Reports & Export",
+      "status": "PASS",
+      "detail": "Page rendered"
+    },
+    {
+      "feature": "System Settings",
+      "status": "PASS",
+      "detail": "Page rendered"
+    },
+    {
+      "feature": "Browser budget optimization",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "feature": "Debounced complaint classification",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "feature": "Responsive desktop 1920x1080",
+      "status": "PASS",
+      "detail": "No page-level horizontal overflow"
+    },
+    {
+      "feature": "Responsive laptop 1366x768",
+      "status": "PASS",
+      "detail": "No page-level horizontal overflow"
+    },
+    {
+      "feature": "Responsive tablet 768x1024",
+      "status": "PASS",
+      "detail": "No page-level horizontal overflow"
+    },
+    {
+      "feature": "Responsive mobile 390x844",
+      "status": "PASS",
+      "detail": "No page-level horizontal overflow"
+    },
+    {
+      "feature": "Logout persistence after refresh",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedResponses": []
+}

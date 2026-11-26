@@ -8,7 +8,7 @@ class ComplaintBase(BaseModel):
     phone_number: Optional[str] = Field(default=None, max_length=20)
     category: Optional[str] = Field(default=None, description="Complaint sector (Water, Roads, Education, Healthcare, Sanitation, Electricity). Inferred via DistilBERT if omitted.")
     raw_text: str = Field(..., min_length=3, description="Full complaint text description")
-    priority: Optional[str] = Field(default="Medium", description="Critical, High, Medium, Low")
+    priority: Optional[str] = Field(default=None, description="Critical, High, Medium, Low; inferred when omitted")
     status: Optional[str] = Field(default="Pending")
     assigned_department: Optional[str] = None
     latitude: Optional[float] = None

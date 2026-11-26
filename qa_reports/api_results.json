@@ -1,0 +1,235 @@
+{
+  "results": [
+    {
+      "module": "Authentication",
+      "feature": "Administrator login",
+      "status": "PASS",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Authentication",
+      "feature": "Officer login",
+      "status": "PASS",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "RBAC",
+      "feature": "Officer denied administrator users",
+      "status": "PASS",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "RBAC",
+      "feature": "Administrator users access",
+      "status": "PASS",
+      "evidence": "HTTP 200; users=4"
+    },
+    {
+      "module": "RBAC",
+      "feature": "Invalid token rejected",
+      "status": "PASS",
+      "evidence": "HTTP 401"
+    },
+    {
+      "module": "API",
+      "feature": "Health",
+      "status": "PASS",
+      "evidence": "GET /api/health: HTTP 200"
+    },
+    {
+      "module": "API",
+      "feature": "Village summary",
+      "status": "PASS",
+      "evidence": "GET /api/villages/summary: HTTP 200"
+    },
+    {
+      "module": "API",
+      "feature": "Talukas",
+      "status": "PASS",
+      "evidence": "GET /api/villages/talukas: HTTP 200"
+    },
+    {
+      "module": "API",
+      "feature": "Project statistics",
+      "status": "PASS",
+      "evidence": "GET /api/projects/statistics: HTTP 200"
+    },
+    {
+      "module": "API",
+      "feature": "Complaint metrics",
+      "status": "PASS",
+      "evidence": "GET /api/complaints/metrics: HTTP 200"
+    },
+    {
+      "module": "API",
+      "feature": "ML metrics",
+      "status": "PASS",
+      "evidence": "GET /api/ml/metrics: HTTP 200"
+    },
+    {
+      "module": "API",
+      "feature": "Global SHAP",
+      "status": "PASS",
+      "evidence": "GET /api/explainability/global: HTTP 200"
+    },
+    {
+      "module": "API",
+      "feature": "GIS GeoJSON",
+      "status": "PASS",
+      "evidence": "GET /api/gis/geojson: HTTP 200"
+    },
+    {
+      "module": "API",
+      "feature": "Hotspots",
+      "status": "PASS",
+      "evidence": "GET /api/hotspots: HTTP 200"
+    },
+    {
+      "module": "API",
+      "feature": "District report",
+      "status": "PASS",
+      "evidence": "GET /api/reports/district-overview: HTTP 200"
+    },
+    {
+      "module": "API",
+      "feature": "Scenario presets",
+      "status": "PASS",
+      "evidence": "GET /api/scenarios/compare/presets: HTTP 200"
+    },
+    {
+      "module": "API",
+      "feature": "Canonical catalogue",
+      "status": "PASS",
+      "evidence": "GET /api/optimization/catalogue: HTTP 200"
+    },
+    {
+      "module": "Optimization",
+      "feature": "Budget \u20b90 lakh",
+      "status": "PASS",
+      "evidence": "HTTP 200; allocated=0.0; remaining=0.0"
+    },
+    {
+      "module": "Optimization",
+      "feature": "Budget \u20b930 lakh",
+      "status": "PASS",
+      "evidence": "HTTP 200; allocated=29.5; remaining=0.5"
+    },
+    {
+      "module": "Optimization",
+      "feature": "Budget \u20b950 lakh",
+      "status": "PASS",
+      "evidence": "HTTP 200; allocated=49.0; remaining=1.0"
+    },
+    {
+      "module": "Optimization",
+      "feature": "Budget \u20b975 lakh",
+      "status": "PASS",
+      "evidence": "HTTP 200; allocated=74.0; remaining=1.0"
+    },
+    {
+      "module": "Optimization",
+      "feature": "Budget \u20b9100 lakh",
+      "status": "PASS",
+      "evidence": "HTTP 200; allocated=100.0; remaining=0.0"
+    },
+    {
+      "module": "Optimization",
+      "feature": "Budget \u20b9200 lakh",
+      "status": "PASS",
+      "evidence": "HTTP 200; allocated=200.0; remaining=0.0"
+    },
+    {
+      "module": "Optimization",
+      "feature": "Combined scope and max-project constraints",
+      "status": "PASS",
+      "evidence": "selected=0"
+    },
+    {
+      "module": "Scenarios",
+      "feature": "Budget invariant comparison \u20b930 lakh",
+      "status": "PASS",
+      "evidence": "database optimizer=29.5; canonical scenario=28.5"
+    },
+    {
+      "module": "Scenarios",
+      "feature": "Budget invariant comparison \u20b950 lakh",
+      "status": "PASS",
+      "evidence": "database optimizer=49.0; canonical scenario=48.5"
+    },
+    {
+      "module": "Scenarios",
+      "feature": "Budget invariant comparison \u20b9100 lakh",
+      "status": "PASS",
+      "evidence": "database optimizer=100.0; canonical scenario=99.5"
+    },
+    {
+      "module": "DistilBERT",
+      "feature": "Water classification",
+      "status": "PASS",
+      "evidence": "predicted=Water; confidence=0.9999"
+    },
+    {
+      "module": "DistilBERT",
+      "feature": "Roads classification",
+      "status": "PASS",
+      "evidence": "predicted=Roads; confidence=0.9988"
+    },
+    {
+      "module": "DistilBERT",
+      "feature": "Electricity classification",
+      "status": "PASS",
+      "evidence": "predicted=Electricity; confidence=0.9843"
+    },
+    {
+      "module": "DistilBERT",
+      "feature": "Healthcare classification",
+      "status": "PASS",
+      "evidence": "predicted=Healthcare; confidence=0.997"
+    },
+    {
+      "module": "DistilBERT",
+      "feature": "Education classification",
+      "status": "PASS",
+      "evidence": "predicted=Education; confidence=0.9998"
+    },
+    {
+      "module": "DistilBERT",
+      "feature": "Sanitation classification",
+      "status": "PASS",
+      "evidence": "predicted=Sanitation; confidence=0.9682"
+    },
+    {
+      "module": "DistilBERT",
+      "feature": "Roads classification",
+      "status": "PASS",
+      "evidence": "predicted=Roads; confidence=0.7319"
+    },
+    {
+      "module": "DistilBERT",
+      "feature": "Electricity classification",
+      "status": "PASS",
+      "evidence": "predicted=Electricity; confidence=0.8904"
+    },
+    {
+      "module": "Database",
+      "feature": "SQLite village count",
+      "status": "PASS",
+      "evidence": "{\"villages\": 1859, \"projects\": 98, \"complaints\": 408, \"users\": 4, \"priority_predictions\": 0, \"generated_reports\": 254}"
+    },
+    {
+      "module": "API",
+      "feature": "OpenAPI inventory",
+      "status": "PASS",
+      "evidence": "paths=67; operations=76"
+    }
+  ],
+  "database_counts": {
+    "villages": 1859,
+    "projects": 98,
+    "complaints": 408,
+    "users": 4,
+    "priority_predictions": 0,
+    "generated_reports": 254
+  },
+  "openapi_operations": 76
+}

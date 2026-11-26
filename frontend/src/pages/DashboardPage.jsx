@@ -347,7 +347,7 @@ export default function DashboardPage({ setActiveTab, setSelectedVillage }) {
       {/* Critical Villages Table & Grievances Ticker */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Top Critical Villages */}
-        <div className="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+        <div className="min-w-0 lg:col-span-2 bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-base font-semibold text-slate-900">Top Critical Rural Villages</h3>
@@ -362,7 +362,7 @@ export default function DashboardPage({ setActiveTab, setSelectedVillage }) {
             </button>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="max-w-full overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
                 <tr>

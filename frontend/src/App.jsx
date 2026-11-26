@@ -22,7 +22,7 @@ import ReportsPage from './pages/ReportsPage';
 import SettingsPage from './pages/SettingsPage';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const [activeTab, setActiveTab] = useState(() => localStorage.getItem('nagpur_token') ? 'dashboard' : 'login');
   const [selectedVillage, setSelectedVillage] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [currentUser, setCurrentUser] = useState(() => {
@@ -32,11 +32,7 @@ export default function App() {
     } catch (e) {
       // ignore
     }
-    return {
-      name: 'Dr. Vipin Deshmukh (Collector & DM)',
-      role: 'Administrator',
-      email: 'collector@nagpur.gov.in',
-    };
+    return null;
   });
 
   useEffect(() => {
@@ -50,7 +46,13 @@ export default function App() {
           // Token expired or invalid
           localStorage.removeItem('nagpur_token');
           localStorage.removeItem('nagpur_user');
+          localStorage.removeItem('nagpur_permissions');
+          setCurrentUser(null);
+          setActiveTab('login');
         });
+    } else {
+      setCurrentUser(null);
+      setActiveTab('login');
     }
   }, []);
 
@@ -89,7 +91,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen overflow-x-hidden bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
       {/* Top Administrative Header */}
       <Navbar
         onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
@@ -100,15 +102,17 @@ export default function App() {
 
       <div className="flex-1 flex overflow-hidden">
         {/* Navigation Sidebar Drawer */}
-        <Sidebar
-          activeTab={activeTab}
-          setActiveTab={setActiveTab}
-          isOpen={sidebarOpen}
-          onClose={() => setSidebarOpen(false)}
-        />
+        {currentUser && (
+          <Sidebar
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+            isOpen={sidebarOpen}
+            onClose={() => setSidebarOpen(false)}
+          />
+        )}
 
         {/* Main Content Workspace */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 bg-slate-50">
+        <main className="min-w-0 flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 bg-slate-50">
           <div className="max-w-7xl mx-auto pb-12">
             {/* 1. Login Page */}
             {activeTab === 'login' && (

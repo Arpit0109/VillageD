@@ -34,7 +34,7 @@ def _serialize_complaint(c: CitizenComplaint) -> dict:
         "priority": c.priority,
         "status": c.status,
         "assigned_department": c.assigned_department or SECTOR_DEPARTMENTS.get(c.category, "District Grievance Cell"),
-        "confidence_score": c.confidence_score or 0.90,
+        "confidence_score": c.confidence_score if c.confidence_score is not None else 0.90,
         "sentiment": c.sentiment or "Neutral",
         "latitude": c.latitude,
         "longitude": c.longitude,
@@ -200,7 +200,7 @@ def classify_complaint_text(payload: ComplaintClassificationRequest):
     if not text:
         raise HTTPException(status_code=400, detail="Text field cannot be empty.")
 
-    threshold = payload.confidence_threshold or 0.50
+    threshold = payload.confidence_threshold if payload.confidence_threshold is not None else 0.50
     result = distilbert_service.classify_text(text, confidence_threshold=threshold)
     result["original_text"] = text
     return ComplaintClassificationResponse(**result)

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   MessageSquareWarning,
   Send,
@@ -92,6 +92,9 @@ export default function CitizenComplaintsPage({ selectedVillage }) {
   const [confidenceThreshold, setConfidenceThreshold] = useState(0.50);
   const [classifiedResult, setClassifiedResult] = useState(null);
   const [classifying, setClassifying] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const classificationRequest = useRef(0);
+  const classificationTimer = useRef(null);
 
   // New Complaint Form
   const [newVillageName, setNewVillageName] = useState(selectedVillage?.village_name || 'Besa');
@@ -119,6 +122,7 @@ export default function CitizenComplaintsPage({ selectedVillage }) {
   useEffect(() => {
     fetchData();
     handleClassifyText(testText, confidenceThreshold);
+    return () => clearTimeout(classificationTimer.current);
   }, []);
 
   useEffect(() => {
@@ -129,9 +133,11 @@ export default function CitizenComplaintsPage({ selectedVillage }) {
     try {
       const [mRes, tRes] = await Promise.all([getComplaintMetrics(), getTalukas()]);
       setMetrics(mRes.data);
-      setTalukas(tRes.data);
+      const talukaData = Array.isArray(tRes.data) ? tRes.data : (tRes.data?.items || tRes.data?.talukas || []);
+      setTalukas(talukaData.map((item) => typeof item === 'string' ? { taluka_name: item } : item));
     } catch (err) {
       console.error('Error fetching initial data:', err);
+      setErrorMessage('Could not load complaint metrics or talukas.');
     }
   };
 
@@ -144,9 +150,11 @@ export default function CitizenComplaintsPage({ selectedVillage }) {
         status: filterStatus,
         limit: 80,
       });
-      setComplaints(res.data);
+      setComplaints(Array.isArray(res.data) ? res.data : (res.data?.items || []));
     } catch (err) {
       console.error('Failed to fetch complaints:', err);
+      setComplaints([]);
+      setErrorMessage('Could not load the complaint queue.');
     } finally {
       setLoading(false);
     }
@@ -154,15 +162,29 @@ export default function CitizenComplaintsPage({ selectedVillage }) {
 
   const handleClassifyText = async (text, threshold = confidenceThreshold) => {
     if (!text || !text.trim()) return;
+    const requestId = ++classificationRequest.current;
     setClassifying(true);
     try {
       const res = await classifyComplaint(text, threshold);
-      setClassifiedResult(res.data);
+      if (requestId === classificationRequest.current) setClassifiedResult(res.data);
     } catch (err) {
       console.error('Classification error:', err);
+      if (requestId === classificationRequest.current) setErrorMessage('Complaint classification failed. Please try again.');
     } finally {
-      setClassifying(false);
+      if (requestId === classificationRequest.current) setClassifying(false);
     }
+  };
+
+  const scheduleClassification = (text) => {
+    setTestText(text);
+    clearTimeout(classificationTimer.current);
+    if (!text.trim()) {
+      classificationRequest.current += 1;
+      setClassifiedResult(null);
+      setClassifying(false);
+      return;
+    }
+    classificationTimer.current = setTimeout(() => handleClassifyText(text, confidenceThreshold), 450);
   };
 
   const handleFormSubmit = async (e) => {
@@ -175,8 +197,6 @@ export default function CitizenComplaintsPage({ selectedVillage }) {
         taluka_name: newTaluka,
         citizen_name: newCitizenName,
         raw_text: newComplaintText,
-        category: 'Water',
-        priority: 'Medium',
       });
       setSubmitSuccess(true);
       setNewComplaintText('');
@@ -184,6 +204,7 @@ export default function CitizenComplaintsPage({ selectedVillage }) {
       setTimeout(() => setSubmitSuccess(false), 4000);
     } catch (err) {
       console.error('Complaint submission error:', err);
+      setErrorMessage(err.response?.data?.detail || 'Complaint submission failed.');
     } finally {
       setSubmitting(false);
     }
@@ -217,6 +238,14 @@ export default function CitizenComplaintsPage({ selectedVillage }) {
 
   return (
     <div className="space-y-6">
+      {errorMessage && (
+        <div className="flex items-center justify-between rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-xs text-rose-700">
+          <span>{errorMessage}</span>
+          <button type="button" onClick={() => setErrorMessage('')} aria-label="Dismiss error">
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -280,7 +309,7 @@ export default function CitizenComplaintsPage({ selectedVillage }) {
               value={testText}
               onChange={(e) => {
                 setTestText(e.target.value);
-                handleClassifyText(e.target.value, confidenceThreshold);
+                scheduleClassification(e.target.value);
               }}
               placeholder="e.g. Broken water pipe, low voltage transformer, school roof leak..."
               className="w-full bg-white border border-slate-200 rounded-lg p-3 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 shadow-sm font-sans"
@@ -567,7 +596,7 @@ export default function CitizenComplaintsPage({ selectedVillage }) {
 
                   <div className="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
                     <span className="font-mono text-blue-700 font-semibold">
-                      Confidence: {((c.confidence_score || 0.9) * 100).toFixed(0)}%
+                      Confidence: {((c.confidence_score ?? 0.9) * 100).toFixed(0)}%
                     </span>
                     <button
                       onClick={() => openOverrideModal(c)}

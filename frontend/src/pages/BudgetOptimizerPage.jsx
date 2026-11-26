@@ -63,6 +63,13 @@ const SECTOR_PALETTE = {
   Other: '#64748b',
 };
 
+function formatApiError(err) {
+  const detail = err?.response?.data?.detail;
+  if (typeof detail === 'string') return detail;
+  if (Array.isArray(detail)) return detail.map((item) => item.msg || String(item)).join('; ');
+  return err?.message || 'Request failed. Please try again.';
+}
+
 export default function BudgetOptimizerPage({ setSelectedVillage }) {
   // Input parameters
   const [budgetInr, setBudgetInr] = useState(5000000); // in INR (₹50 Lakhs)
@@ -87,6 +94,8 @@ export default function BudgetOptimizerPage({ setSelectedVillage }) {
   const [villages, setVillages] = useState([]);
   const [talukas, setTalukas] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [optimizationError, setOptimizationError] = useState('');
+  const [scenarioError, setScenarioError] = useState('');
   const [result, setResult] = useState(null);
   const [activeTab, setActiveTab] = useState('selected'); // 'selected', 'rejected', 'analytics', 'scenarios'
 
@@ -118,14 +127,26 @@ export default function BudgetOptimizerPage({ setSelectedVillage }) {
   };
 
   const handleOptimize = async () => {
+    const amount = Number(budgetInr);
+    const cap = maxProjects === '' ? null : Number(maxProjects);
+    setOptimizationError('');
+    if (!Number.isFinite(amount) || amount < 0) {
+      setOptimizationError('Enter a valid non-negative budget in INR.');
+      return;
+    }
+    if (cap !== null && (!Number.isInteger(cap) || cap < 1 || cap > 100)) {
+      setOptimizationError('Maximum projects must be an integer between 1 and 100.');
+      return;
+    }
+    setResult(null);
     setLoading(true);
     try {
       const payload = {
-        available_budget: parseFloat(budgetInr) || 5000000,
+        budget_inr: amount,
         village_id: selectedVillageId !== 'All' ? parseInt(selectedVillageId, 10) : null,
         sector_filter: selectedSector,
         min_priority: minPriority !== 'All' ? parseInt(minPriority, 10) : null,
-        max_projects: maxProjects ? parseInt(maxProjects, 10) : null,
+        max_projects: cap,
         sector_weights: weights,
         enforce_dependencies: enforceDependencies,
         enforce_mutual_exclusion: enforceMutualExclusion,
@@ -136,27 +157,33 @@ export default function BudgetOptimizerPage({ setSelectedVillage }) {
       setResult(res.data);
     } catch (err) {
       console.error('Optimization execution failed:', err);
+      setOptimizationError(formatApiError(err));
     } finally {
       setLoading(false);
     }
   };
 
   const handleRunScenariosComparison = async () => {
+    setScenarioError('');
     setScenarioLoading(true);
     try {
       const parsedBudgets = customBudgets
         .split(',')
-        .map((s) => parseFloat(s.trim()))
-        .filter((n) => !isNaN(n) && n > 0);
+        .map((s) => s.trim() ? Number(s.trim()) : NaN);
+      if (!parsedBudgets.length || parsedBudgets.some((n) => !Number.isFinite(n) || n <= 0)) {
+        setScenarioError('Enter valid positive budgets separated by commas.');
+        return;
+      }
 
       const res = await compareScenarios({
-        budgets: parsedBudgets.length > 0 ? parsedBudgets : [3000000, 5000000, 10000000],
+        budgets: parsedBudgets,
         taluka: 'All',
         save_to_db: true,
       });
       setScenarioData(res.data);
     } catch (err) {
       console.error('Scenario comparison failed:', err);
+      setScenarioError(formatApiError(err));
     } finally {
       setScenarioLoading(false);
     }
@@ -173,10 +200,10 @@ export default function BudgetOptimizerPage({ setSelectedVillage }) {
   // Sector Pie Data
   const pieSectorData = result?.sector_breakdown
     ? Object.entries(result.sector_breakdown).map(([sector, amount]) => ({
-        name: sector,
-        value: amount,
-        sectorKey: sector,
-      }))
+      name: sector,
+      value: amount,
+      sectorKey: sector,
+    }))
     : [];
 
   // Selected Projects Table Columns
@@ -220,7 +247,7 @@ export default function BudgetOptimizerPage({ setSelectedVillage }) {
             ₹{p.estimated_cost_inr ? p.estimated_cost_inr.toLocaleString('en-IN') : (p.estimated_cost * 100000).toLocaleString('en-IN')}
           </strong>
           <span className="text-[10px] text-slate-400 font-mono">
-            (₹{p.estimated_cost.toFixed(1)}L)
+            (₹{Number(p.estimated_cost ?? 0).toFixed(1)}L)
           </span>
         </div>
       ),
@@ -229,7 +256,7 @@ export default function BudgetOptimizerPage({ setSelectedVillage }) {
       key: 'priority',
       label: 'Need Priority',
       align: 'center',
-      render: (p) => <PriorityBadge category="High" score={p.priority_score || p.priority * 20} />,
+      render: (p) => <PriorityBadge category={(p.priority ?? 3) >= 5 ? "Critical" : (p.priority ?? 3) >= 4 ? "High" : (p.priority ?? 3) >= 3 ? "Medium" : "Low"} score={p.priority_score ?? (p.priority ?? 3) * 20} />,
     },
     {
       key: 'estimated_beneficiaries',
@@ -247,7 +274,7 @@ export default function BudgetOptimizerPage({ setSelectedVillage }) {
       align: 'center',
       render: (p) => (
         <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200">
-          {p.expected_impact ? p.expected_impact.toFixed(0) : '75'}/100
+          {Number(p.expected_impact ?? 75).toFixed(0)}/100
         </span>
       ),
     },
@@ -256,7 +283,7 @@ export default function BudgetOptimizerPage({ setSelectedVillage }) {
       label: 'BCR Gain',
       align: 'right',
       sortable: true,
-      render: (p) => <span className="text-blue-700 font-mono font-bold">{p.benefit_cost_ratio || '2.1'}x</span>,
+      render: (p) => <span className="text-blue-700 font-mono font-bold">{p.benefit_cost_ratio ?? 0}x</span>,
     },
   ];
 
@@ -335,7 +362,7 @@ export default function BudgetOptimizerPage({ setSelectedVillage }) {
 
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-            Solver: {result?.solver_status || 'OPTIMAL'}
+            Solver: {loading ? 'SOLVING' : (result?.solver_status || 'NOT RUN')}
           </span>
         </div>
       </div>
@@ -353,11 +380,10 @@ export default function BudgetOptimizerPage({ setSelectedVillage }) {
                 key={pb.label}
                 type="button"
                 onClick={() => handlePresetSelect(pb.inr)}
-                className={`p-3 rounded-xl border text-left transition ${
-                  isSelected
+                className={`p-3 rounded-xl border text-left transition ${isSelected
                     ? 'bg-blue-50 border-blue-500 text-blue-900 shadow-sm ring-1 ring-blue-500/30'
                     : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50'
-                }`}
+                  }`}
               >
                 <div className="flex items-center justify-between">
                   <strong className="text-sm font-bold text-slate-900">{pb.label}</strong>
@@ -408,7 +434,7 @@ export default function BudgetOptimizerPage({ setSelectedVillage }) {
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-mono text-xs">₹</span>
               <input
                 type="number"
-                min="100000"
+                min="0"
                 step="100000"
                 value={budgetInr}
                 onChange={(e) => setBudgetInr(parseFloat(e.target.value) || 0)}
@@ -505,26 +531,32 @@ export default function BudgetOptimizerPage({ setSelectedVillage }) {
         </div>
       </div>
 
+      {optimizationError && (
+        <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
+          {optimizationError}
+        </div>
+      )}
+
       {/* Dynamic Results Summary KPIs */}
       {result && (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
           <StatCard
             title="Available Budget"
-            value={`₹${(result.available_budget_lakhs || (result.available_budget / 100000.0)).toFixed(1)}L`}
+            value={`₹${Number(result.available_budget_lakhs ?? (result.available_budget / 100000.0)).toFixed(1)}L`}
             subtitle={`₹${Number(result.available_budget).toLocaleString('en-IN')}`}
             icon={DollarSign}
             color="blue"
           />
           <StatCard
             title="Allocated Budget"
-            value={`₹${(result.total_cost || (result.total_allocated_budget / 100000.0)).toFixed(1)}L`}
+            value={`₹${Number(result.total_cost ?? (result.total_allocated_budget / 100000.0)).toFixed(1)}L`}
             subtitle={`${result.budget_utilization_pct || 0}% Utilized`}
             icon={CheckCircle2}
             color="emerald"
           />
           <StatCard
             title="Remaining Buffer"
-            value={`₹${(result.remaining_budget_lakhs || (result.remaining_budget / 100000.0)).toFixed(1)}L`}
+            value={`₹${Number(result.remaining_budget_lakhs ?? (result.remaining_budget / 100000.0)).toFixed(1)}L`}
             subtitle="Unspent Balance"
             icon={TrendingDown}
             color="slate"
@@ -545,7 +577,7 @@ export default function BudgetOptimizerPage({ setSelectedVillage }) {
           />
           <StatCard
             title="Estimated Benefit"
-            value={(result.total_estimated_benefit || result.objective_value || 0).toFixed(0)}
+            value={Number(result.total_estimated_benefit ?? result.objective_value ?? 0).toFixed(0)}
             subtitle="MIP Objective ROI"
             icon={Sparkles}
             color="amber"
@@ -678,11 +710,10 @@ export default function BudgetOptimizerPage({ setSelectedVillage }) {
         <div className="flex border-b border-slate-200 gap-2">
           <button
             onClick={() => setActiveTab('selected')}
-            className={`pb-2 text-xs font-bold transition flex items-center gap-1.5 border-b-2 ${
-              activeTab === 'selected'
+            className={`pb-2 text-xs font-bold transition flex items-center gap-1.5 border-b-2 ${activeTab === 'selected'
                 ? 'border-blue-600 text-blue-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
-            }`}
+              }`}
           >
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             Selected Projects ({selectedProjects.length})
@@ -690,11 +721,10 @@ export default function BudgetOptimizerPage({ setSelectedVillage }) {
 
           <button
             onClick={() => setActiveTab('rejected')}
-            className={`pb-2 text-xs font-bold transition flex items-center gap-1.5 border-b-2 ${
-              activeTab === 'rejected'
+            className={`pb-2 text-xs font-bold transition flex items-center gap-1.5 border-b-2 ${activeTab === 'rejected'
                 ? 'border-blue-600 text-blue-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
-            }`}
+              }`}
           >
             <AlertCircle className="w-4 h-4 text-amber-600" />
             Rejected Projects ({rejectedProjects.length})
@@ -705,11 +735,10 @@ export default function BudgetOptimizerPage({ setSelectedVillage }) {
               setActiveTab('scenarios');
               if (!scenarioData) handleRunScenariosComparison();
             }}
-            className={`pb-2 text-xs font-bold transition flex items-center gap-1.5 border-b-2 ${
-              activeTab === 'scenarios'
+            className={`pb-2 text-xs font-bold transition flex items-center gap-1.5 border-b-2 ${activeTab === 'scenarios'
                 ? 'border-blue-600 text-blue-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
-            }`}
+              }`}
           >
             <Layers className="w-4 h-4 text-purple-600" />
             What-If Multi-Budget Simulator
@@ -784,6 +813,9 @@ export default function BudgetOptimizerPage({ setSelectedVillage }) {
               </div>
             </div>
 
+            {scenarioError && (
+              <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">{scenarioError}</div>
+            )}
             {/* Scenario Comparative Cards */}
             {scenarioData?.scenarios && (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
