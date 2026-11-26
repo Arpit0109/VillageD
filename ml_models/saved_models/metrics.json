@@ -1,0 +1,103 @@
+{
+  "model_name": "XGBoost Village Development Priority Regressor",
+  "model_version": "1.1.0-xgboost-nagpur",
+  "trained_at": "2026-11-23T15:37:27.805138Z",
+  "target_metric": "Overall Development Priority Deficit (0-100)",
+  "training_samples": 1487,
+  "test_samples": 372,
+  "features_count": 32,
+  "evaluation": {
+    "test_mae": 0.704,
+    "test_rmse": 1.248,
+    "test_r2": 0.9965,
+    "cv_5fold_mae": 0.814,
+    "cv_5fold_rmse": 1.305,
+    "cv_5fold_r2": 0.9958
+  },
+  "baseline_comparison": {
+    "dummy_mean": {
+      "mae": 17.22,
+      "rmse": 21.256,
+      "r2_score": -0.0018
+    },
+    "ridge_linear": {
+      "mae": 1.742,
+      "rmse": 2.324,
+      "r2_score": 0.988
+    },
+    "xgboost": {
+      "mae": 0.704,
+      "rmse": 1.248,
+      "r2_score": 0.9965
+    },
+    "rmse_improvement_over_dummy_pct": 94.13,
+    "rmse_improvement_over_ridge_pct": 46.31
+  },
+  "sector_metrics": {
+    "water": {
+      "mae": 0.214,
+      "rmse": 0.447,
+      "r2_score": 0.9998
+    },
+    "roads": {
+      "mae": 0.315,
+      "rmse": 0.548,
+      "r2_score": 0.9997
+    },
+    "education": {
+      "mae": 0.193,
+      "rmse": 0.368,
+      "r2_score": 0.9998
+    },
+    "healthcare": {
+      "mae": 0.256,
+      "rmse": 0.792,
+      "r2_score": 0.9983
+    },
+    "sanitation": {
+      "mae": 0.039,
+      "rmse": 0.25,
+      "r2_score": 0.9998
+    },
+    "electricity": {
+      "mae": 0.129,
+      "rmse": 0.572,
+      "r2_score": 0.9994
+    }
+  },
+  "feature_importances": {
+    "population_total": 0.22370000183582306,
+    "primary_schools_count": 0.1784999966621399,
+    "electricity": 0.1678999960422516,
+    "middle_schools_count": 0.09350000321865082,
+    "road_connectivity": 0.053700000047683716,
+    "drinking_water": 0.04500000178813934,
+    "tap_water_treated": 0.03790000081062317,
+    "public_bus_service": 0.03420000150799751,
+    "drainage_open": 0.02930000051856041,
+    "primary_health_sub_centres": 0.01979999989271164,
+    "pucca_road": 0.01850000023841858,
+    "households": 0.017500000074505806,
+    "secondary_schools_count": 0.016300000250339508,
+    "sanitation": 0.013100000098347664,
+    "tap_water_untreated": 0.010499999858438969,
+    "electricity_domestic_hours": 0.009700000286102295,
+    "hospitals": 0.00860000029206276,
+    "dispensaries": 0.004699999932199717,
+    "primary_health_centres": 0.0038999998942017555,
+    "literacy_rate": 0.003000000026077032,
+    "electricity_agricultural": 0.0026000000070780516,
+    "sc_st_ratio": 0.002400000113993883,
+    "hand_pump": 0.0019000000320374966,
+    "covered_well": 0.0015999999595806003,
+    "drainage_closed": 0.000699999975040555,
+    "child_population_0_6": 0.0003000000142492354,
+    "community_health_centres": 0.0003000000142492354,
+    "st_population": 0.00019999999494757503,
+    "tube_well": 0.00019999999494757503,
+    "child_ratio": 0.00019999999494757503,
+    "sc_population": 9.999999747378752e-05,
+    "persons_per_household": 9.999999747378752e-05
+  },
+  "methodology_disclaimer": "Provisional rule-based multi-criteria target methodology formulated to benchmark infrastructure deficits using official Census 2011 indicators. In accordance with strict rules, this provisional baseline provides transparent ground truth for prototype ML training."
+}

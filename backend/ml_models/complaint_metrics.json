@@ -1,0 +1,16 @@
+{
+  "model_architecture": "DistilBERT-Token-Aligned Calibrated NLP Classifier",
+  "target_classes": [
+    "Water Supply",
+    "Roads & Transport",
+    "Electricity",
+    "Sanitation & Waste",
+    "Healthcare",
+    "Education"
+  ],
+  "accuracy": 1.0,
+  "f1_macro": 1.0,
+  "train_samples": 132,
+  "test_samples": 44,
+  "trained_at": "2026-11-20 13:08:24 UTC"
+}

@@ -1,0 +1,3332 @@
+[
+  {
+    "id":1,
+    "text":"Main drinking water borewell has broken down and women must walk 2 km daily.",
+    "category":"Water",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":2,
+    "text":"Tap water supplied through Gram Panchayat pipeline is muddy and smells like sewage.",
+    "category":"Water",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":3,
+    "text":"Water pipeline burst near the village temple, causing water wastage and flooding.",
+    "category":"Water",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":4,
+    "text":"Overhead drinking water tank has not been cleaned or chlorinated for over six months.",
+    "category":"Water",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":5,
+    "text":"Community well dried up completely; immediate water tanker supply is urgently needed.",
+    "category":"Water",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":6,
+    "text":"Handpump cylinder is broken in Ward 3 and no water is coming out.",
+    "category":"Water",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":7,
+    "text":"Drinking water is only supplied for 15 minutes every three days in Dalit basti.",
+    "category":"Water",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":8,
+    "text":"Fluoride and salinity in borewell water causing joint pain among villagers.",
+    "category":"Water",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":9,
+    "text":"Submersible motor at the community reservoir got burnt due to power fluctuations.",
+    "category":"Water",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":10,
+    "text":"Public water standpost valve is leaking heavily and needs replacement.",
+    "category":"Water",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":11,
+    "text":"Water filter plant installed under Jal Jeevan Mission is non-functional.",
+    "category":"Water",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":12,
+    "text":"Cattle drinking trough has no water connection, farmers facing severe crisis.",
+    "category":"Water",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":13,
+    "text":"Pipeline connection requested six months ago for new layout is still pending.",
+    "category":"Water",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":14,
+    "text":"Contaminated pond water is mixing with village drinking supply after heavy rain.",
+    "category":"Water",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":15,
+    "text":"Borewell depth is insufficient, drying up before peak summer months.",
+    "category":"Water",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":16,
+    "text":"Public handpump handle is cracked and poses risk of injury to children.",
+    "category":"Water",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":17,
+    "text":"Chlorine tablets not provided by health department for household purification.",
+    "category":"Water",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":18,
+    "text":"Water billing dispute between panchayat and MJP has cut off bulk water supply.",
+    "category":"Water",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":19,
+    "text":"Drain water leaking into the underground drinking water storage sump.",
+    "category":"Water",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":20,
+    "text":"Jal Jeevan Mission contractor left pipeline digging open, no water connection provided.",
+    "category":"Water",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":21,
+    "text":"गावातील मुख्य हातपंप गेल्या आठवड्यापासून बंद पडला असून पिण्याच्या पाण्याचे हाल होत आहेत.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":22,
+    "text":"ग्रामपंचायतीच्या नळाला अत्यंत गढूळ आणि दुर्गंधीयुक्त पाणी येत असून आजार पसरत आहेत.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":23,
+    "text":"मंदिरासमोरील मुख्य पिण्याच्या पाण्याची पाईपलाईन फुटल्याने लाखो लिटर पाणी वाया जात आहे.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":24,
+    "text":"गावातील पाण्याच्या टाकीची स्वच्छता गेल्या सहा महिन्यांपासून झालेली नाही, गाळ साचला आहे.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":25,
+    "text":"उन्हाळ्यामुळे सार्वजनिक विहीर कोरडी पडली असून तातडीने पिण्याच्या पाण्याचा टँकर सुरू करा.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":26,
+    "text":"वार्ड क्रमांक २ मधील हातपंपाचे हँडल तुटल्याने महिलांना शेतातून पाणी आणावे लागत आहे.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":27,
+    "text":"दलित वस्तीमध्ये आठवड्यातून एकदाच फक्त अर्धा तास पाणी सोडले जात आहे, हा अन्याय दूर करा.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":28,
+    "text":"बोअरवेलच्या पाण्यामध्ये पांढरा थर आणि क्षाराचे प्रमाण जास्त असल्याने पोटाचे विकार वाढले आहेत.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":29,
+    "text":"जलकुंभाची सबमर्सिबल मोटार जळाली असून नवीन मोटार बसवण्याची मागणी आहे.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":30,
+    "text":"सार्वजनिक नळाची तोटी तुटल्याने पाणी रस्त्यावर वाहत आहे, नवीन तोटी बसवावी.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":31,
+    "text":"जलजीवन मिशन अंतर्गत बसवलेले फिल्टर प्लांट उद्घाटनापासून बंद अवस्थेत पडून आहे.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":32,
+    "text":"गुरांच्या पिण्याच्या पाण्याच्या हौदात पाणी सोडले जात नाही, शेतकऱ्यांची अडचण होत आहे.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":33,
+    "text":"नवीन वस्तीतील नळजोडणीसाठी अर्ज करून सहा महिने झाले तरी पाईपलाईन टाकली नाही.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":34,
+    "text":"पावसाचे सांडपाणी पिण्याच्या पाण्याच्या विहिरीत मिसळत असल्याने आरोग्याला गंभीर धोका आहे.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":35,
+    "text":"गावातील बोअरवेलची खोली कमी असल्याने मार्च महिन्यातच पाणी आटले आहे, नवीन बोअरवेल द्या.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":36,
+    "text":"हातपंपाचे हँडल सैल झाले असून लहान मुलांना पाणी भरताना इजा होण्याची भीती आहे.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":37,
+    "text":"आरोग्य विभागाकडून विहिरीत टाकण्यासाठी टीसीएल (ब्लिचिंग पावडर) उपलब्ध करून दिलेली नाही.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":38,
+    "text":"वीज बिल न भरल्याने महावितरणने नळ योजनेचा वीजपुरवठा खंडित केला आहे, गाव तहानलेला आहे.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":39,
+    "text":"उघड्या गटाराचे पाणी पिण्याच्या पाण्याच्या पाईपलाईनच्या गळतीतून आत ओढले जात आहे.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":40,
+    "text":"जलजीवन योजनेचे खड्डे रस्त्यात तसेच उघडे सोडले असून काम अपूर्ण ठेवले आहे.",
+    "category":"Water",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":41,
+    "text":"गांव के मुख्य बोरवेल का पंप खराब हो गया है और लोगों को पीने के पानी के लिए दूर जाना पड़ रहा है।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":42,
+    "text":"नल से बदबूदार और पीला गंदा पानी आ रहा है जिससे गांव में उल्टी-दस्त की शिकायत बढ़ रही है।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":43,
+    "text":"मेन रोड पर पानी की पाइपलाइन फूट गई है और सड़क पर जलभराव हो गया है।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":44,
+    "text":"गांव की पानी की बड़ी टंकी की सफाई पिछले कई महीनों से नहीं हुई है, अंदर काई जम गई है।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":45,
+    "text":"गर्मी शुरू होते ही गांव का कुआं सूख गया है, तत्काल पानी का टैंकर भिजवाया जाए।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":46,
+    "text":"वार्ड नंबर ४ का हैंडपंप पिछले एक पखवाड़े से बंद पड़ा है, मरम्मत की सख्त जरूरत है।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":47,
+    "text":"बस्ती में केवल हफ्ते में दो बार ही पानी की सप्लाई होती है, पर्याप्त पानी नहीं मिलता।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":48,
+    "text":"हैंडपंप का पानी बहुत खारा है जिससे ग्रामीणों को पथरी और जोड़ों की समस्या हो रही है।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":49,
+    "text":"जलमीनार की मोटर जल गई है और पूरा गांव पिछले तीन दिनों से प्यासा बैठा है।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":50,
+    "text":"सार्वजनिक नल का वाल्व खराब है और लगातार पानी बहकर बर्बाद हो रहा है।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":51,
+    "text":"हर घर जल योजना के तहत बना वाटर प्यूरीफायर प्लांट पिछले छह माह से बंद है।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":52,
+    "text":"पशुओं के पानी पीने की नाद में पानी नहीं भरा जा रहा है, चरवाहे परेशान हैं।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":53,
+    "text":"नल कनेक्शन के लिए शुल्क जमा करने के बाद भी अभी तक पाइपलाइन नहीं जोड़ी गई।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":54,
+    "text":"बारिश का गंदा पानी रिसकर पीने के पानी के स्रोत में जा रहा है, महामारी का खतरा है।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":55,
+    "text":"गांव में भूजल स्तर गिर गया है, पुराने हैंडपंप हवा फेंक रहे हैं, नया बोर कराया जाए।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":56,
+    "text":"हैंडपंप का स्टैंड उखड़ गया है, बच्चे पानी भरते समय गिर सकते हैं।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":57,
+    "text":"ग्राम पंचायत में क्लोरीन की गोलियां नहीं बांटी जा रही हैं, पानी शुद्ध करने का साधन नहीं।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":58,
+    "text":"बिजली कटने के कारण वाटर वर्क्स की मोटर नहीं चल पा रही और जल आपूर्ति ठप है।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":59,
+    "text":"नाली के पास से गुजर रही पानी की पाइपलाइन में लीकेज होने से दूषित पानी आ रहा है।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":60,
+    "text":"पाइपलाइन डालने के बाद ठेकेदार ने सड़क की खुदाई वैसे ही छोड़ दी, पानी भी चालू नहीं किया।",
+    "category":"Water",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":61,
+    "text":"Approach road connecting village to national highway has massive dangerous potholes.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":62,
+    "text":"Small bridge culvert washed away during recent flash flood, cutting off village completely.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":63,
+    "text":"Gravel road connecting farm land is completely muddy and bullock carts cannot pass.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":64,
+    "text":"State transport bus service stopped entering village because of craters on access road.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":65,
+    "text":"Concrete road inside village cracked and sinking near the primary school gate.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":66,
+    "text":"Street between Ward 1 and 2 has no asphalt, dust causing respiratory issues in dry weather.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":67,
+    "text":"Rainwater waterlogging on main village square makes it impossible for pedestrians to walk.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":68,
+    "text":"Overloaded sugarcane trucks completely destroyed newly laid tar road within two months.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":69,
+    "text":"Speed breakers urgently needed near school crossing where vehicles speed dangerously.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":70,
+    "text":"Lack of guard rails along canal road posing serious risk of vehicles falling into deep canal.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":71,
+    "text":"Broken slab over drainage culvert left open without warning signs on the highway junction.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":72,
+    "text":"Connecting road between two adjacent villages is unpaved and full of sharp loose stones.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":73,
+    "text":"Street signage and reflective road studs missing along sharp hilly turns near village.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":74,
+    "text":"Landslide debris partially blocking the ghat approach road to the tribal hamlet.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":75,
+    "text":"Contractor abandoned asphalt road work halfway, leaving sharp stones exposed for tyres.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":76,
+    "text":"Tree fallen across village bypass road blocking ambulance movement.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":77,
+    "text":"Lack of footpath forcing school children to walk on highway shoulder alongside speeding traffic.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":78,
+    "text":"Narrow causeway overflows every time it rains more than two inches.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":79,
+    "text":"Road widening project demolished drainage line without rebuilding storm drains.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":80,
+    "text":"No street paving in newly settled extension colony of daily wage agricultural workers.",
+    "category":"Roads",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":81,
+    "text":"गावाला जोडणारा मुख्य डांबरी रस्ता पूर्ण उखडला असून जागोजागी मोठे खड्डे पडले आहेत.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":82,
+    "text":"पावसात नाल्यावरील जुना सिमेंटचा पूल खचल्याने गावाचा इतर गावांशी संपर्क पूर्णपणे तुटला आहे.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":83,
+    "text":"शेतरस्त्यावर प्रचंड चिखल झाल्याने शेतकऱ्यांना ट्रॅक्टर व बैलगाडी नेणे अशक्य झाले आहे.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":84,
+    "text":"रस्त्याची अत्यंत दुरवस्था झाल्यामुळे एसटी महामंडळाने गावात बस पाठवणे बंद केले आहे.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":85,
+    "text":"गावातील अंतर्गत सिमेंट काँक्रीट रस्त्याला मोठ्या भेगा पडल्या असून रस्ता खचत आहे.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":86,
+    "text":"आठवडी बाजार भरणाऱ्या रस्त्यावर डांबरीकरण नसल्याने प्रचंड धूळ उडत असून त्रास होत आहे.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":87,
+    "text":"ग्रामपंचायत कार्यालयासमोर पावसाचे पाणी साचून तळे तयार होते, पायी चालणेही अशक्य आहे.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":88,
+    "text":"वाळूच्या आणि उसाच्या ओव्हरलोड डंपरमुळे नुकताच तयार झालेला रस्ता दोन महिन्यात उखडला.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":89,
+    "text":"जिल्हा परिषद शाळेसमोर वेगमर्यादा फलक आणि गतिरोधक (स्पीड ब्रेकर) तातडीने बसवण्यात यावेत.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":90,
+    "text":"कॅनॉल शेजारच्या रस्त्याला संरक्षक कठडा नसल्याने वाहने कालव्यात कोसळण्याचा मोठा धोका आहे.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":91,
+    "text":"मुख्य चौकातील नाल्यावरील स्लॅब तुटला असून कोणताही फलक न लावल्याने अपघात होत आहेत.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":92,
+    "text":"शेजारच्या गावाला जोडणारा पांदण रस्ता कच्चा असून खडी बाहेर आल्याने पंक्चर होतात.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":93,
+    "text":"वळण रस्त्यावर दिशादर्शक फलक व रिफ्लेक्टर नसल्याने रात्रीच्या वेळी वाहनचालकांचा गोंधळ होतो.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":94,
+    "text":"डोंगर पायथ्याशी दरड कोसळल्याने पाड्याकडे जाणारा रस्ता बंद झाला असून दगड हटवावेत.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":95,
+    "text":"रस्त्याचे खडीकरण करून ठेकेदार काम सोडून पळून गेला असून बारीक खडीमुळे दुचाकी घसरत आहेत.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":96,
+    "text":"वादळामुळे महामार्गावर मोठे झाड उन्मळून पडल्याने वाहतूक आणि रुग्णवाहिका अडकून पडली आहे.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":97,
+    "text":"रस्त्याच्या कडेला पादचाऱ्यांसाठी रस्ता नसल्याने विद्यार्थ्यांना धोकादायक प्रवास करावा लागतो.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":98,
+    "text":"पावसाळ्यात रपट्यावरून पाणी वाहत असल्याने आठवडाभर गावातील मुले शाळेत जाऊ शकत नाहीत.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":99,
+    "text":"रस्ता रुंदीकरणात नाल्या तोडल्यामुळे पावसाचे पाणी लोकांच्या घरांमध्ये शिरत आहे.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":100,
+    "text":"मागासवर्गीय वस्तीतील अंतर्गत रस्त्याचे खडीकरण आणि काँक्रीटीकरण अजूनही प्रलंबित आहे.",
+    "category":"Roads",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":101,
+    "text":"गांव को मुख्य मार्ग से जोड़ने वाली डामर सड़क पूरी तरह टूट चुकी है और गड्ढों में तब्दील हो गई है।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":102,
+    "text":"बरसात में नाले की पुलिया बह जाने से गांव का संपर्क तहसील मुख्यालय से कट गया है।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":103,
+    "text":"खेतों को जाने वाले कच्चे रास्ते में दलदल हो गया है, ट्रैक्टर भी नहीं निकल पा रहे।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":104,
+    "text":"सड़क खराब होने के कारण रोडवेज बस ने गांव आना बंद कर दिया है, छात्रों को परेशानी है।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":105,
+    "text":"गांव की मुख्य गली में बना सीसी रोड जगह-जगह से धंस गया है और सरिया बाहर आ गया है।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":106,
+    "text":"कच्चे रास्ते पर धूल उड़ने से आसपास के घरों में सांस के मरीजों को भारी तकलीफ हो रही है।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":107,
+    "text":"गांव के प्रवेश द्वार पर पानी भरने से झील जैसा नजारा बन जाता है, पैदल चलना मुश्किल है।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":108,
+    "text":"भारी ट्रकों की आवाजाही से प्रधानमंत्री ग्राम सड़क योजना की सड़क छह महीने में ही उखड़ गई।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":109,
+    "text":"स्कूल के पास वाहन तेज गति से दौड़ते हैं, बच्चों की सुरक्षा हेतु स्पीड ब्रेकर बनाए जाएं।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":110,
+    "text":"नहर की पटरी वाली सड़क पर रेलिंग नहीं होने से रात में गाड़ियां नहर में गिरने का अंदेशा है।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":111,
+    "text":"पुलिया का स्लैब टूट गया है और गहरा गड्ढा बन गया है, कभी भी बड़ा हादसा हो सकता है।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":112,
+    "text":"संपर्क मार्ग पर नुकीले पत्थर बिखरे पड़े हैं जिससे आए दिन मोटरसाइकिल के टायर फट रहे हैं।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":113,
+    "text":"अंधे मोड़ पर कोई साइन बोर्ड या रिफ्लेक्टर नहीं लगा है, दुर्घटनाएं आम हो गई हैं।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":114,
+    "text":"पहाड़ी रास्ते पर भारी मलबा गिरने से रास्ता बंद हो गया है, जेसीबी भेजकर साफ कराएं।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":115,
+    "text":"ठेकेदार ने सड़क की गिट्टी डालकर छोड़ दी है, डाामरीकरण का काम छह महीने से बंद है।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":116,
+    "text":"तूफान से पुराना नीम का पेड़ मुख्य मार्ग पर गिर गया है जिससे रास्ता अवरुद्ध है।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":117,
+    "text":"सड़क के किनारे पटरी न होने से पैदल चलने वाले राहगीर दुर्घटना का शिकार हो रहे हैं।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":118,
+    "text":"हल्की बारिश में ही रपटा डूब जाता है जिससे दूध और सब्जी उत्पादक बाजार नहीं जा पाते।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":119,
+    "text":"सड़क निर्माण के दौरान पानी की निकासी का ध्यान नहीं रखा गया जिससे जलभराव हो रहा है।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":120,
+    "text":"नई बस्ती में अभी तक खड़ंजा या नाली नहीं बनी है, बरसात में घरों से निकलना दूभर है।",
+    "category":"Roads",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":121,
+    "text":"Zilla Parishad primary school classroom roof leaking badly during classes in monsoon.",
+    "category":"Education",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":122,
+    "text":"No mathematics or science teacher posted in village high school for last eight months.",
+    "category":"Education",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":123,
+    "text":"Girls toilet in school is broken, unusable and without water, causing girls to drop out.",
+    "category":"Education",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":124,
+    "text":"Anganwadi centre building is dilapidated with cracked walls, dangerous for toddlers.",
+    "category":"Education",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":125,
+    "text":"School has no electricity connection and children sit in sweltering heat during summer.",
+    "category":"Education",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":126,
+    "text":"Desks and benches broken, primary school children forced to sit on damp floor.",
+    "category":"Education",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":127,
+    "text":"Midday meal quality is substandard and grain stored in damp room with insects.",
+    "category":"Education",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":128,
+    "text":"Computer laboratory has 10 computers but none work due to lack of power backup.",
+    "category":"Education",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":129,
+    "text":"School compound wall collapsed, stray cattle and dogs entering school premises.",
+    "category":"Education",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":130,
+    "text":"Library room has no books or study material for competitive exam preparation.",
+    "category":"Education",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":131,
+    "text":"Playground is full of thorns, stones and wild shrubs, no sports facility available.",
+    "category":"Education",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":132,
+    "text":"Special educator not assigned for children with disabilities in the cluster.",
+    "category":"Education",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":133,
+    "text":"Drinking water facility in school is non-potable, borewell water has foul smell.",
+    "category":"Education",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":134,
+    "text":"Single teacher managing five classes simultaneously, academic performance suffering.",
+    "category":"Education",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":135,
+    "text":"School bell and PA system non-functional, no basic stationery provided.",
+    "category":"Education",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":136,
+    "text":"Science laboratory lacks test tubes, chemicals and basic demonstration apparatus.",
+    "category":"Education",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":137,
+    "text":"Anganwadi helper post vacant for over a year, midday snack preparation delayed.",
+    "category":"Education",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":138,
+    "text":"Fans not working in classrooms, wiring burnt during short circuit.",
+    "category":"Education",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":139,
+    "text":"Sports equipment sanctioned under Samagra Shiksha has not reached the school.",
+    "category":"Education",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":140,
+    "text":"Rainwater enters classrooms due to low plinth level of the school building.",
+    "category":"Education",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":141,
+    "text":"जिल्हा परिषद प्राथमिक शाळेचे छत पावसाळ्यात गळत असून विद्यार्थ्यांना वर्गात बसता येत नाही.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":142,
+    "text":"गावातील माध्यमिक शाळेत गणित आणि इंग्रजी विषयाला गेल्या एका वर्षापासून शिक्षकच नाहीत.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":143,
+    "text":"शाळेतील मुलींचे स्वतंत्र स्वच्छतागृह तुटलेले असून पाण्याची सोय नसल्याने मुली शाळा सोडत आहेत.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":144,
+    "text":"अंगणवाडी इमारतीच्या भिंतींना मोठ्या भेगा पडल्या असून इमारत धोकादायक स्थितीत आहे.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":145,
+    "text":"शाळेत वीज पुरवठा नसल्याने उकाड्यामुळे चिमुकल्या विद्यार्थ्यांचे हाल होत आहेत.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":146,
+    "text":"शाळेतील बाकडी तुटलेली असून विद्यार्थ्यांना ओलसर जमिनीवर पोत्यावर बसावे लागत आहे.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":147,
+    "text":"शालेय पोषण आहाराची (माध्यान्ह भोजन) गुणवत्ता अत्यंत निकृष्ट असून किडे निघत आहेत.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":148,
+    "text":"डिजिटल स्कूलचे संगणक बंद पडले असून ऑपरेटर नसल्याने धूळ खात पडून आहेत.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":149,
+    "text":"शाळेची संरक्षक भिंत पडल्याने मोकाट जनावरे आणि कुत्रे थेट शाळेच्या आवारात शिरतात.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":150,
+    "text":"शाळेच्या वाचनालयात कोणतीही स्पर्धा परीक्षेची पुस्तके व वर्तमानपत्रे उपलब्ध नाहीत.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":151,
+    "text":"शाळेच्या क्रीडांगणावर काटेरी झुडुपे व खड्डे असल्याने मुलांना खेळायला जागा नाही.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":152,
+    "text":"दिव्यांग विद्यार्थ्यांसाठी शाळेत रॅम्प किंवा विशेष शिक्षकाची सोय उपलब्ध नाही.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":153,
+    "text":"शाळेतील विद्यार्थ्यांना पिण्यासाठी स्वच्छ पाण्याची सोय नाही, विहिरीचे अस्वच्छ पाणी प्यावे लागते.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":154,
+    "text":"पहिली ते चौथीच्या चारही वर्गांना शिकवण्यासाठी फक्त एकच शिक्षक असल्याने अभ्यासाचे नुकसान होत आहे.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":155,
+    "text":"शाळेत ब्लॅकबोर्ड आणि शैक्षणिक साहित्य नसल्याने अध्यापनात अडचणी येत आहेत.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":156,
+    "text":"विज्ञानाचे प्रयोग करण्यासाठी शाळेत प्रयोगशाळा किंवा साहित्याची कमतरता आहे.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":157,
+    "text":"अंगणवाडी मदतनीस पद रिक्त असल्याने बालकांना वेळेवर खाऊ आणि पोषण आहार मिळत नाही.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":158,
+    "text":"वर्गातील पंखे बंद आहेत, वीज जोडणीची वायर जळालेली असून दुरुस्ती झालेली नाही.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":159,
+    "text":"क्रीडा साहित्याचे अनुदान मंजूर होऊनही शाळेला अद्याप खेळ साहित्य मिळालेले नाही.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":160,
+    "text":"शाळेच्या अंगणात पाणी साचल्यामुळे वर्गखोल्यांमध्ये पाणी शिरून दप्तरे भिजतात.",
+    "category":"Education",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":161,
+    "text":"प्राथमिक विद्यालय की छत से पानी टपक रहा है, बारिश में बच्चों को बैठना मुश्किल हो गया है।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":162,
+    "text":"हाई स्कूल में गणित और विज्ञान के शिक्षक नहीं हैं जिससे बोर्ड परीक्षा की तैयारी प्रभावित हो रही है।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":163,
+    "text":"स्कूल में छात्राओं के लिए शौचालय चालू हालत में नहीं है, पानी का कनेक्शन तक नहीं है।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":164,
+    "text":"आंगनवाड़ी केंद्र का जर्जर कमरा कभी भी गिर सकता है, नन्हें बच्चों की जान को खतरा है।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":165,
+    "text":"कक्षाओं में पंखे नहीं चल रहे हैं, भीषण गर्मी में बच्चों की तबीयत खराब हो रही है।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":166,
+    "text":"स्कूल में डेस्क-बेंच नहीं हैं, छात्र जमीन पर टाट-पट्टी बिछाकर बैठने को मजबूर हैं।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":167,
+    "text":"मिड-डे मील में घटिया अनाज दिया जा रहा है और भोजन में स्वच्छता का बिल्कुल ध्यान नहीं रखा जाता।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":168,
+    "text":"कंप्यूटर लैब में लगे सिस्टम ऑपरेटर न होने के कारण महीनों से ताले में बंद हैं।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":169,
+    "text":"स्कूल की बाउंड्री वॉल टूटी हुई है जिससे आवारा मवेशी परिसर में घूमते रहते हैं।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":170,
+    "text":"पुस्तकालय में बच्चों के पढ़ने के लिए सामान्य ज्ञान और पाठ्यक्रम की नई किताबें नहीं हैं।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":171,
+    "text":"स्कूल के खेल मैदान में जंगली घास उग आई है, बच्चों के खेलने की कोई व्यवस्था नहीं।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":172,
+    "text":"विशेष आवश्यकता वाले बच्चों के लिए स्कूल में रैंप और व्हीलचेयर की सुविधा नहीं है।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":173,
+    "text":"स्कूल के वाटर कूलर का फिल्टर खराब है और बच्चे गंदा पानी पीने को विवश हैं।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":174,
+    "text":"पांच कक्षाओं के लिए सिर्फ एक शिक्षक तैनात हैं, पढ़ाई का स्तर लगातार गिर रहा है।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":175,
+    "text":"कक्षाओं में ब्लैकबोर्ड टूट चुके हैं और चॉक-डस्टर तक उपलब्ध नहीं रहता।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":176,
+    "text":"साइंस प्रैक्टिकल के लिए बेसिक उपकरण नहीं हैं, सिर्फ थ्योरी पढ़ाई जा रही है।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":177,
+    "text":"आंगनवाड़ी कार्यकत्री कई दिनों से अनुपस्थित रहती हैं, टीकाकरण की जानकारी नहीं मिलती।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":178,
+    "text":"शॉर्ट सर्किट के बाद क्लास की वायरिंग जल गई, बिजली विभाग ने ठीक नहीं किया।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":179,
+    "text":"खेलकूद की किट अभी तक विद्यालय को प्राप्त नहीं हुई है, खेलकूद बंद है।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":180,
+    "text":"बरसात में स्कूल के कमरों में पानी भर जाता है, किताबें और दस्तावेज खराब हो जाते हैं।",
+    "category":"Education",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":181,
+    "text":"Primary Health Centre (PHC) doctor is consistently absent during night emergencies.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":182,
+    "text":"Anti-snake venom and anti-rabies vaccines not in stock at sub-centre despite snakebite cases.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":183,
+    "text":"108 ambulance took three hours to arrive, pregnant woman gave birth on the roadside.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":184,
+    "text":"Basic medicines for fever, blood pressure and diabetes are completely out of stock.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":185,
+    "text":"Health sub-centre has been locked for two months because ANM nurse was transferred.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":186,
+    "text":"Dengue and viral fever spreading rapidly in village, immediate medical camp required.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":187,
+    "text":"Pathology lab testing machine broken, patients forced to travel 35 km to city for blood test.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":188,
+    "text":"No female doctor or gynecologist available for maternity checkups in the entire taluka cluster.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":189,
+    "text":"Vaccination drive for infants postponed three times due to refrigerator breakdown.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":190,
+    "text":"PHC building has no backup generator, deliveries performed under mobile torchlight during blackout.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":191,
+    "text":"Expired medicines being distributed at the village health post, needs urgent probe.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":192,
+    "text":"No stretcher or wheelchair available at the entrance of the rural dispensary.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":193,
+    "text":"Water supply cut off to the health centre toilet, patients facing severe unhygienic conditions.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":194,
+    "text":"Malaria fogging and mosquito spraying has not been conducted before post-monsoon season.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":195,
+    "text":"Tuberculosis patients not receiving monthly nutritional kit under government scheme.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":196,
+    "text":"Health worker not conducting regular home visits for elderly bedridden patients.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":197,
+    "text":"Bio-medical waste discarded openly behind the hospital building near cow shed.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":198,
+    "text":"Blood pressure monitor and pulse oximeter at the wellness centre are broken.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":199,
+    "text":"Dental chair non-functional for past two years, dentist sitting idle.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":200,
+    "text":"Lack of snakebite awareness posters or emergency contact numbers at panchayat hall.",
+    "category":"Healthcare",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":201,
+    "text":"प्राथमिक आरोग्य केंद्रात (PHC) रात्रीच्या वेळी डॉक्टर हजर नसतात, आणीबाणीत रुग्ण दगावतात.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":202,
+    "text":"उपकेंद्रात सर्पदंशाचे इंजेक्शन (अँटी व्हेनम) आणि रेबीजची लस उपलब्ध नाही, तातडीने पुरवठा करा.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":203,
+    "text":"१०८ रुग्णवाहिका वेळेवर न आल्यामुळे प्रसूतीसाठी निघालेल्या महिलेचे रस्त्यातच बाळंतपण झाले.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":204,
+    "text":"आरोग्य केंद्रात ताप, खोकला, रक्तदाब आणि मधुमेहाच्या गोळ्यांचा खडखडाट असून औषधे नाहीत.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":205,
+    "text":"आरोग्य उपकेंद्र गेल्या दोन महिन्यांपासून कुलूपबंद असून नर्सची बदली झाल्याने उपचार बंद आहेत.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":206,
+    "text":"गावात डेंग्यू आणि चिकुनगुनियाची साथ पसरली असून आरोग्य विभागाने तातडीने वैद्यकीय शिबीर लावावे.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":207,
+    "text":"रक्त तपासणीचे यंत्र बंद पडल्याने साध्या रक्ताच्या तपासणीसाठी तालुक्याला ३० किमी जावे लागते.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":208,
+    "text":"गरोदर मातांची तपासणी करण्यासाठी स्त्रीरोगतज्ज्ञ किंवा महिला डॉक्टर उपलब्ध नाहीत.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":209,
+    "text":"लस साठवणुकीचा फ्रिज बंद पडल्याने बालकांचे नियमित लसीकरण महिनाभरापासून रखडले आहे.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":210,
+    "text":"आरोग्य केंद्रात जनरेटर नसल्याने रात्री भारनियमनात मेणबत्ती आणि टॉर्चच्या प्रकाशात प्रसूती करावी लागते.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":211,
+    "text":"आरोग्य उपकेंद्रात मुदत संपलेली (एक्स्पायरी) औषधे वाटल्याचा प्रकार उघडकीस आला आहे.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":212,
+    "text":"रुग्णालयात वृद्ध आणि गंभीर रुग्णांसाठी व्हीलचेअर किंवा स्ट्रेचरची सुविधा उपलब्ध नाही.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":213,
+    "text":"दवाखान्यातील स्वच्छतागृहात पाण्याची सोय नसल्याने रुग्णांची अत्यंत गैरसोय होत आहे.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":214,
+    "text":"डासांचा प्रादुर्भाव वाढूनही ग्रामपंचायत आणि आरोग्य विभागाने धूर फवारणी केलेली नाही.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":215,
+    "text":"क्षयरोग (टीबी) रुग्णांना मिळणारा पोषण आहार आणि आर्थिक मदत अनेक महिन्यांपासून मिळालेली नाही.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":216,
+    "text":"आशा स्वयंसेविका आणि आरोग्य सेवक घराघरांत येऊन आजारी लोकांची विचारपूस करत नाहीत.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":217,
+    "text":"रुग्णालयातील सुया आणि जैविक कचरा उघड्यावर फेकला जात असल्याने जनावरांना धोका आहे.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":218,
+    "text":"आरोग्य वर्धिनी केंद्रातील बीपी मशीन आणि थर्मामीटर नादुरुस्त झाले आहेत.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":219,
+    "text":"दंतचिकित्सक आहेत पण दातांचे युनिट बंद असल्याने रुग्णांना खाजगी दवाखान्यात जावे लागते.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":220,
+    "text":"आरोग्य केंद्राबाहेर आपत्कालीन रुग्णवाहिकेचा नंबर आणि कर्तव्यावरील डॉक्टरांचा तक्ता नाही.",
+    "category":"Healthcare",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":221,
+    "text":"प्राथमिक स्वास्थ्य केंद्र पर रात में कोई डॉक्टर मौजूद नहीं रहता, आपातकाल में मरीज तड़पते हैं।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":222,
+    "text":"सांप के काटने की दवा (एंटी-वेनम) और कुत्ते के काटने का टीका अस्पताल में उपलब्ध नहीं है।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":223,
+    "text":"१०८ एंबुलेंस को फोन करने पर दो घंटे बाद भी गाड़ी नहीं पहुंची, मरीज की हालत नाजुक है।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":224,
+    "text":"अस्पताल में बुखार, दर्द और बीपी की बुनियादी दवाइयां खत्म हैं, बाहर से खरीदनी पड़ रही हैं।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":225,
+    "text":"स्वास्थ्य उपकेंद्र में महीनों से ताला लगा है क्योंकि एएनएम का तबादला हो गया है।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":226,
+    "text":"गांव में डेंगू और मलेरिया का प्रकोप फैल गया है, तुरंत मेडिकल टीम और कैंप भेजा जाए।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":227,
+    "text":"खून और पेशाब की जांच की मशीन खराब पड़ी है, जांच के लिए शहर जाना पड़ता है।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":228,
+    "text":"गर्भवती महिलाओं की डिलीवरी के लिए महिला चिकित्सक या प्रशिक्षित दाई की व्यवस्था नहीं है।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":229,
+    "text":"वैक्सीन रखने वाला डीप फ्रीजर खराब होने से बच्चों का नियमित टीकाकरण रुक गया है।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":230,
+    "text":"बिजली कटने पर अस्पताल में अंधेरा छा जाता है, इनवर्टर की बैटरी खराब हो चुकी है।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":231,
+    "text":"अस्पताल में एक्सपायरी डेट की दवाएं बांटी जा रही हैं, इसकी जांच होनी चाहिए।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":232,
+    "text":"बुजुर्ग मरीजों को अंदर ले जाने के लिए स्ट्रेचर या व्हीलचेयर तक नहीं है।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":233,
+    "text":"अस्पताल के बाथरूम में नल सूखा पड़ा है जिससे गंदगी और बदबू का आलम है।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":234,
+    "text":"मच्छरों को मारने के लिए कीटनाशक दवा का छिड़काव महीनों से गांव में नहीं हुआ।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":235,
+    "text":"टीबी के मरीजों को पोषण योजना का पैसा पिछले तीन महीने से बैंक खाते में नहीं आया।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":236,
+    "text":"स्वास्थ्य कार्यकर्ता गांवों का दौरा नहीं करते, स्वास्थ्य योजनाओं का प्रचार नहीं होता।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":237,
+    "text":"अस्पताल का बायोमेडिकल कचरा खुले में फेंका जा रहा है जिससे संक्रमण का खतरा है।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":238,
+    "text":"हेल्थ सेंटर की बीपी नापने की मशीन गलत रीडिंग दे रही है, नई मशीन दी जाए।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":239,
+    "text":"दांतों के डॉक्टर आते हैं पर औजार न होने से सिर्फ दवा लिखकर लौटा देते हैं।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":240,
+    "text":"इमरजेंसी बोर्ड पर डॉक्टरों की ड्यूटी का चार्ट और फोन नंबर नहीं लिखा है।",
+    "category":"Healthcare",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":241,
+    "text":"Open drainage gutters overflowing and stagnant sewage water entering residential courtyards.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":242,
+    "text":"Massive garbage dump created at village entrance emitting unbearable stench and flies.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":243,
+    "text":"Public community toilet block is completely choked, dirty and abandoned without water.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":244,
+    "text":"Solid waste collection vehicle does not come to interior bastis, villagers dump waste in open.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":245,
+    "text":"Dead animal carcass left near public well for three days, no panchayat worker cleaning it.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":246,
+    "text":"Plastic waste and polythene choking village stormwater nullah, causing flood risk.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":247,
+    "text":"Lack of dustbins in weekly village market leads to rotten vegetables rotting on roads.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":248,
+    "text":"Septic tank of community toilet leaking into adjacent farm, destroying vegetable crop.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":249,
+    "text":"Panchayat has not employed sanitation workers, sweeping done once a month only.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":250,
+    "text":"Public urinals constructed under Swachh Bharat have no roof, door or water tap.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":251,
+    "text":"Mosquito breeding in stagnant puddles across the village, foul odor making living difficult.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":252,
+    "text":"Biogas plant installed for waste treatment has leaked slurry into the village lane.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":253,
+    "text":"Open defecation rampant near river bank because individual toilets lack soak pits.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":254,
+    "text":"Gram panchayat tractor for waste transport has broken axle and is parked for months.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":255,
+    "text":"Sanitary napkin disposal mechanism absent in school and public toilets.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":256,
+    "text":"Drain cleaning silt left piled up on both sides of road for weeks without disposal.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":257,
+    "text":"Cattle dung heaps occupying half the village street, spreading worms and flies.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":258,
+    "text":"Crematorium ground has overgrown weeds and no proper waste bins or cleaning staff.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":259,
+    "text":"Industrial effluent tanker illegally discharging toxic chemical wastewater into village drain.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":260,
+    "text":"No door on ladies public toilet chamber, total lack of privacy and dignity.",
+    "category":"Sanitation",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":261,
+    "text":"गावातील उघडी गटारे तुंबली असून सांडपाणी थेट लोकांच्या घरांसमोर आणि अंगणात शिरत आहे.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":262,
+    "text":"गावाच्या वेशीवर कचऱ्याचे मोठे ढीग साचले असून दुर्गंधीमुळे श्वास घेणे कठीण झाले आहे.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":263,
+    "text":"सार्वजनिक शौचालय ब्लॉक पूर्णपणे तुंबलेला, अस्वच्छ असून पाण्याची सोय नसल्याने कुलूप ठोकले आहे.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":264,
+    "text":"ग्रामपंचायतीची घंटागाडी दलित वस्तीत कचरा संकलनासाठी येत नाही, कचरा रस्त्यावर फेकावा लागतो.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":265,
+    "text":"विहिरीजवळ मृत जनावर पडलेले असून तीन दिवसांपासून ग्रामपंचायतीने उचलले नाही.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":266,
+    "text":"गावातील मुख्य नाल्यात प्लॅस्टिक पिशव्या आणि कचरा अडकल्याने पावसाचे पाणी तुंबले आहे.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":267,
+    "text":"आठवडी बाजार भरणाऱ्या मैदानात कचराकुंड्या नसल्याने सडलेल्या भाज्या रस्त्यावर पडल्या आहेत.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":268,
+    "text":"सार्वजनिक शौचालयाच्या सेप्टिक टाकीची गळती शेतात होऊन भाजीपाल्याचे पीक नासले आहे.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":269,
+    "text":"गावात सफाई कामगार वेळेवर येत नसून महिन्याभरातून एकदाच रस्त्यांची झाडलोट केली जाते.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":270,
+    "text":"स्वच्छ भारत अंतर्गत बांधलेल्या मुतारीला दरवाजे आणि नळ नसल्याने ती निरुपयोगी झाली आहे.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":271,
+    "text":"सांडपाणी साचल्यामुळे डासांचा प्रचंड प्रादुर्भाव झाला असून आजारपण वाढले आहे.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":272,
+    "text":"बायोगॅस प्रकल्पाची स्लरी गळती होऊन गावातील रस्त्यावर घाण पसरली आहे.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":273,
+    "text":"घरोघरी शौचालय बांधले तरी शोषखड्डा न दिल्याने नदीकाठी उघड्यावर शौचास जावे लागते.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":274,
+    "text":"कचरा वाहून नेणारा ग्रामपंचायतीचा ट्रॅक्टर नादुरुस्त असल्याने कचरा उचलणे बंद झाले आहे.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":275,
+    "text":"शाळा आणि सार्वजनिक शौचालयात सॅनिटरी नॅपकिन विल्हेवाट लावण्यासाठी इन्सिनरेटर नाही.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":276,
+    "text":"गटारातील गाळ काढून रस्त्याच्या दुतर्फा आठवडाभर तसाच ठेवल्याने दुर्गंधी सुटली आहे.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":277,
+    "text":"रस्त्यावर शेणाचे ढीग साचल्याने रस्ता अरुंद झाला असून दुर्गंधी आणि माशांचा त्रास होतो.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":278,
+    "text":"गावातील स्मशानभूमीत झाडेझुडुपे माजली असून कचरा टाकण्याची कोणतीही सोय नाही.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":279,
+    "text":"एमआयडीसीतील टँकरने गावातील नाल्यात रासायनिक सांडपाणी सोडल्याने पाण्याचा रंग बदलला आहे.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":280,
+    "text":"महिलांच्या सार्वजनिक शौचालयाची कडी आणि दरवाजा तुटल्यामुळे महिलांना वापरता येत नाही.",
+    "category":"Sanitation",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":281,
+    "text":"गांव की नालियां जाम होने से गंदा नाबदान का पानी सड़कों और घरों के सामने बह रहा है।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":282,
+    "text":"गांव के मुख्य रास्ते पर कचरे का पहाड़ बन गया है, बदबू से वहां से गुजरना दूभर है।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":283,
+    "text":"सामुदायिक शौचालय पूरी तरह गंदगी से भरा है, नल में पानी नहीं है और ताला लटका है।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":284,
+    "text":"कूड़ा उठाने वाली गाड़ी अंदर की गलियों में नहीं जाती जिससे लोग खुले में कचरा फेंकते हैं।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":285,
+    "text":"पीने के कुएं के पास मरा हुआ मवेशी पड़ा है, दुर्गंध फैल रही है और कोई उठाने नहीं आया।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":286,
+    "text":"प्लास्टिक कचरे की वजह से बरसाती नाला चोक हो गया है, पानी ओवरफ्लो होकर घरों में जा रहा।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":287,
+    "text":"बाजार स्थल पर डस्टबिन नहीं रखे गए हैं, सड़ी हुई सब्जियां वहीं सड़कर कीचड़ बना रही हैं।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":288,
+    "text":"शौचालय के सोखता गड्ढे से गंदा पानी रिसकर पड़ोस के खेत में जा रहा है, फसल खराब हो रही।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":289,
+    "text":"सफाई कर्मचारी नियमित रूप से झाड़ू लगाने नहीं आते, गलियों में धूल और कूड़ा बिखरा है।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":290,
+    "text":"स्वच्छ भारत मिशन का यूरिनल बिना दरवाजे और बिना पानी के बेकार पड़ा हुआ है।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":291,
+    "text":"नालियों का पानी रुकने से मच्छरों की भरमार है, मलेरिया और डेंगू का खतरा मंडरा रहा है।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":292,
+    "text":"गोबर गैस प्लांट की नाली टूटने से गंदगी सीधे सड़क पर बह रही है।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":293,
+    "text":"गांव में व्यक्तिगत शौचालयों के गड्ढे भर गए हैं और खाली कराने का कोई साधन नहीं है।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":294,
+    "text":"कचरा फेंकने वाली ट्राली का पहिया पंचर है, पंद्रह दिन से कचरा नहीं उठा।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":295,
+    "text":"स्कूल और सार्वजनिक स्थानों पर महिलाओं के लिए सेनेटरी पैड निस्तारण की मशीन नहीं है।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":296,
+    "text":"नाली की सफाई के बाद निकाला गया कीचड़ सड़क पर ही छोड़ दिया गया जो सूखकर उड़ रहा है।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":297,
+    "text":"रास्ते में गोबर के ढेर लगे हैं जिससे निकलने में दिक्कत होती है और बदबू आती है।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":298,
+    "text":"श्मशान घाट पर साफ-सफाई की कोई व्यवस्था नहीं है, चारों तरफ गंदगी फैली रहती है।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":299,
+    "text":"पास की फैक्ट्री का जहरीला केमिकल नाले में बहाया जा रहा है जिससे मवेशी बीमार हो रहे।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":300,
+    "text":"महिलाओं के सार्वजनिक शौचालय का दरवाजा टूटा हुआ है जिससे महिलाएं उसका उपयोग नहीं कर पा रहीं।",
+    "category":"Sanitation",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":301,
+    "text":"Distribution transformer (DP) burnt down three days ago, leaving entire village in total darkness.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":302,
+    "text":"Extreme low voltage burning agricultural pumpsets and home refrigerators continuously.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":303,
+    "text":"High tension 11KV wire snapped and hanging dangerously low over the village playground.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":304,
+    "text":"Frequent unscheduled power cuts of 12 to 14 hours daily disrupting irrigation during sowing.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":305,
+    "text":"Electric pole is heavily tilted towards a residential house, likely to collapse in rain.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":306,
+    "text":"Streetlights on the main road are broken and non-functional for past six months.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":307,
+    "text":"Agricultural electricity meter burned out, MSEDCL charging exorbitant estimated bills.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":308,
+    "text":"Electricity substation staff not answering emergency call phone during power failure.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":309,
+    "text":"Open fuse box on DP pole within easy reach of cattle, sparking during windy conditions.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":310,
+    "text":"Three-phase power supplied only for 4 hours at night, making daytime farm irrigation impossible.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":311,
+    "text":"Solar street lights installed under government scheme stopped working due to stolen batteries.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":312,
+    "text":"Lightning strike damaged village feeder line, power cut for 48 hours without restoration.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":313,
+    "text":"Sparks emitting continuously from transformer oil leak near the weekly vegetable market.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":314,
+    "text":"New electric connection application for tubewell pending with power board for two years.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":315,
+    "text":"Voltage fluctuation damaged computers and printer in Gram Panchayat office.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":316,
+    "text":"Loose hanging wires across farm boundaries creating electric shock hazard for bullocks.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":317,
+    "text":"Electricity bill counters far away, villagers forced to lose daily wage to pay bills in cash.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":318,
+    "text":"Phase imbalance causing single phase in half the village, fans running at snail speed.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":319,
+    "text":"Insulator on high tension line cracked, producing loud humming sound and frequent tripping.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"Medium",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":320,
+    "text":"Overloaded DP tripping every ten minutes in the evening peak hours.",
+    "category":"Electricity",
+    "language":"en",
+    "severity":"High",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":321,
+    "text":"गावातील वीज ट्रान्सफॉर्मर (डीपी) जळून खाक झाला असून गेल्या चार दिवसांपासून संपूर्ण गाव अंधारात आहे.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":322,
+    "text":"अतिशय कमी दाबाने (लो व्होल्टेज) वीज येत असल्याने शेतातील पाण्याच्या मोटारी जळून लाखो रुपयांचे नुकसान झाले.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":323,
+    "text":"११ केव्हीची उच्च दाबाची वीज तार तुटून रस्त्यावर लोबकळत असून कधीही मोठा अपघात होऊ शकतो.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":324,
+    "text":"पिकांना पाणी देण्याच्या काळात दररोज १२ ते १४ तास अघोषित भारनियमन केले जात आहे.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":325,
+    "text":"विजेचा सिमेंटचा खांब घराच्या दिशेने वाकला असून वादळी पावसात घरावर कोसळण्याची भीती आहे.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":326,
+    "text":"गावातील मुख्य रस्त्यावरील सर्व पथदिवे (स्ट्रीट लाईट) गेल्या सहा महिन्यांपासून बंद आहेत.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":327,
+    "text":"शेतीपंपाचा मीटर जळून गेला तरी महावितरणने भरमसाठ अंदाजे बिल पाठवले आहे.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":328,
+    "text":"वीज उपकेंद्रात फोन लावला तरी कर्मचारी फोन उचलत नाहीत किंवा उडवाउडवीची उत्तरे देतात.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":329,
+    "text":"डीपीची फ्यूज पेटी उघडी असून गुरांना विजेचा शॉक लागण्याचा गंभीर धोका निर्माण झाला आहे.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":330,
+    "text":"शेतकऱ्यांना शेतीसाठी फक्त रात्रीच्या वेळी ३ तास वीज दिली जात असल्याने शेतात साप-विंचवाचा धोका आहे.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":331,
+    "text":"गावात बसवलेले सौर पथदिवे (सोलर लाईट) बॅटरी चोरीला गेल्यामुळे बंद पडले आहेत.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":332,
+    "text":"विजांच्या कडकडाटाने वीज वाहिनी तुटल्यामुळे दोन दिवसांपासून पाणीपुरवठा आणि पिठाची गिरणी बंद आहे.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":333,
+    "text":"ट्रान्सफॉर्मरमधून ऑईल गळती होत असून सातत्याने आगीच्या ठिणग्या उडत आहेत.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":334,
+    "text":"विहिरीच्या नवीन वीज जोडणीसाठी डिमांड नोट भरून दोन वर्षे झाली तरी खांब व वायर मिळाली नाही.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":335,
+    "text":"व्होल्टेजच्या चढउतारामुळे ग्रामपंचायतीचा संगणक आणि इनव्हर्टर जळून निकामी झाले आहे.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":336,
+    "text":"शेत रस्त्यावरून जाणाऱ्या तारा खाली आल्याने ऊस भरलेल्या वाहनाला शॉक लागण्याची शक्यता आहे.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":337,
+    "text":"वीज बिल भरण्यासाठी तालुक्याला जावे लागते, गावात बिल भरणा केंद्र सुरू करावे.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":338,
+    "text":"गावातील एका फेजचा वीज पुरवठा खंडित झाल्याने अर्ध्या गावात अंधार आणि पंखे बंद आहेत.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":339,
+    "text":"उच्च दाबाच्या पोलवरील इन्सुलेटर फुटल्यामुळे वारंवार ट्रिपिंग होत असून वीजपुरवठा खंडित होतो.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":340,
+    "text":"ओव्हरलोडमुळे संध्याकाळी दर दहा मिनिटांनी डीपी उडते आणि गाव अंधारात जाते.",
+    "category":"Electricity",
+    "language":"mr",
+    "severity":"High",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":341,
+    "text":"गांव का ट्रांसफार्मर फुक गया है और पूरा गांव पिछले तीन दिनों से घने अंधेरे में डूबा है।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":342,
+    "text":"इतना कम वोल्टेज आ रहा है कि पंखे तक नहीं घूम रहे और पानी की मोटरें जल रही हैं।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":343,
+    "text":"हाई टेंशन ११ हजार वोल्ट का तार टूटकर जमीन के पास झूल रहा है, कभी भी जानलेवा हादसा हो सकता है।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":344,
+    "text":"फसल की सिंचाई के समय दिन में १२-१२ घंटे की बिजली कटौती की जा रही है, फसल सूख रही है।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":345,
+    "text":"बिजली का खंभा बीच से चटक कर एक मकान की छत की तरफ झुक गया है, कभी भी गिर सकता है।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":346,
+    "text":"गांव की गलियों की सभी स्ट्रीट लाइटें खराब हैं, रात में महिलाओं का निकलना मुश्किल है।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":347,
+    "text":"ट्यूबवेल का मीटर खराब पड़ा है और बिजली विभाग मनमाना भारी बिल भेज रहा है।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":348,
+    "text":"बिजली सबस्टेशन पर कोई शिकायत सुनने वाला नहीं है, नंबर हमेशा व्यस्त या बंद आता है।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Parseoni",
+    "is_edge_case":false
+  },
+  {
+    "id":349,
+    "text":"ट्रांसफार्मर की खुली कटिया और नंगे तार से आए दिन आवारा पशुओं को करंट लग रहा है।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Umred",
+    "is_edge_case":false
+  },
+  {
+    "id":350,
+    "text":"किसानों को केवल रात में २ घंटे थ्री-फेज बिजली मिल रही है, रात में खेतों में सांपों का खतरा रहता है।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Kuhi",
+    "is_edge_case":false
+  },
+  {
+    "id":351,
+    "text":"गांव में लगी सोलर लाइटों की बैटरी चोरी हो गई है और खंभे शोपीस बनकर रह गए हैं।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Bhiwapur",
+    "is_edge_case":false
+  },
+  {
+    "id":352,
+    "text":"आंधी-तूफान में तार टूट जाने से ४८ घंटे से बिजली गुल है, आटा चक्की और नलकूप बंद हैं।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":false
+  },
+  {
+    "id":353,
+    "text":"ट्रांसफार्मर से तेल का रिसाव हो रहा है और भयानक चिंगारियां निकल रही हैं।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Hingna",
+    "is_edge_case":false
+  },
+  {
+    "id":354,
+    "text":"नया बिजली कनेक्शन लेने के लिए साल भर से विभाग के चक्कर काट रहे हैं, कोई सुनवाई नहीं।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Kamptee",
+    "is_edge_case":false
+  },
+  {
+    "id":355,
+    "text":"अचानक हाई वोल्टेज आने से गांव के दर्जनों टीवी, फ्रिज और पंखे जलकर खाक हो गए।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Katol",
+    "is_edge_case":false
+  },
+  {
+    "id":356,
+    "text":"खेतों के ऊपर से गुजर रहे ढीले तार कंबाइन हार्वेस्टर और ट्रैक्टर से टकरा सकते हैं।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Narkhed",
+    "is_edge_case":false
+  },
+  {
+    "id":357,
+    "text":"बिजली बिल जमा करने के लिए तहसील मुख्यालय जाना पड़ता है, गांव में सीएससी पर व्यवस्था की जाए।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Savner",
+    "is_edge_case":false
+  },
+  {
+    "id":358,
+    "text":"सिंगल फेज उड़ने की वजह से गांव के एक हिस्से में लाइट है और बाकी हिस्से में अंधेरा।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Kalameshwar",
+    "is_edge_case":false
+  },
+  {
+    "id":359,
+    "text":"खंभे का इंसुलेटर खराब होने से लगातार स्पार्किंग होती है और ट्रिपिंग की समस्या बनी रहती है।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"Medium",
+    "taluka":"Ramtek",
+    "is_edge_case":false
+  },
+  {
+    "id":360,
+    "text":"लोड बढ़ने पर शाम होते ही ट्रांसफार्मर ट्रिप हो जाता है और बच्चे पढ़ाई नहीं कर पाते।",
+    "category":"Electricity",
+    "language":"hi",
+    "severity":"High",
+    "taluka":"Mauda",
+    "is_edge_case":false
+  },
+  {
+    "id":361,
+    "text":"नमस्कार साहेब, आमच्या अर्जाचे काय झाले कृपया सांगा.",
+    "category":"Uncertain",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Parseoni",
+    "is_edge_case":true
+  },
+  {
+    "id":362,
+    "text":"Hello, I want information regarding the scheme status.",
+    "category":"Uncertain",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Umred",
+    "is_edge_case":true
+  },
+  {
+    "id":363,
+    "text":"कृपया गांव के विकास कार्य में तेजी लाएं, बहुत धीमा काम चल रहा है.",
+    "category":"Uncertain",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Kuhi",
+    "is_edge_case":true
+  },
+  {
+    "id":364,
+    "text":"ग्रामसेवकाची भेट होत नाही, सही करण्यासाठी दांडी मारतात.",
+    "category":"Uncertain",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Bhiwapur",
+    "is_edge_case":true
+  },
+  {
+    "id":365,
+    "text":"Officer was rude when I asked about my family pension document.",
+    "category":"Uncertain",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Nagpur Rural",
+    "is_edge_case":true
+  },
+  {
+    "id":366,
+    "text":"जय महाराष्ट्र, पुढच्या आठवड्यात ग्रामसभा आयोजित करावी ही विनंती.",
+    "category":"Uncertain",
+    "language":"mr",
+    "severity":"Low",
+    "taluka":"Hingna",
+    "is_edge_case":true
+  },
+  {
+    "id":367,
+    "text":"Weather is very bad today and raining heavily in our taluka.",
+    "category":"Uncertain",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Kamptee",
+    "is_edge_case":true
+  },
+  {
+    "id":368,
+    "text":"सरपंच साहब काम नहीं करा रहे हैं, बजट का हिसाब दिया जाए.",
+    "category":"Uncertain",
+    "language":"hi",
+    "severity":"Low",
+    "taluka":"Katol",
+    "is_edge_case":true
+  },
+  {
+    "id":369,
+    "text":"General request for financial help for my son's marriage.",
+    "category":"Uncertain",
+    "language":"en",
+    "severity":"Low",
+    "taluka":"Narkhed",
+    "is_edge_case":true
+  },
+  {
+    "id":370,
+    "text":"अतिक्रमण काढण्यासाठी अर्ज दिला होता, पुढे काहीच झाले नाही.",
+    "category":"Uncertain",
+    "language":"mr",
+    "severity":"Medium",
+    "taluka":"Savner",
+    "is_edge_case":true
+  }
+]

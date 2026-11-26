@@ -1,0 +1,4335 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Explainable AI-Based Village Development Planning & Budget Optimization Simulator",
+    "description": "\n# Explainable AI-Based Village Development Planning and Budget Optimization Simulator\n\n### Geographical Scope:\nStrictly rural villages of **Nagpur District, Maharashtra, India** (13 rural talukas: Nagpur Rural, Hingna, Kamptee, Katol, Narkhed, Savner, Kalameshwar, Ramtek, Mauda, Parseoni, Umred, Kuhi, Bhiwapur).\n\n### Core Capabilities:\n- **Village Registry & Amenities**: Normalized database containing all 1,859 authentic Census 2011 rural villages.\n- **Projects & Budget Tracking**: Capital expenditure, village development project proposals, and sector allocations.\n- **Machine Learning Priority Prediction**: XGBoost regression estimating infrastructure deficit priorities (0\u2013100).\n- **Explainable AI**: SHAP values uncovering demographic and amenity drivers behind priority decisions.\n- **Grievance NLP Classification**: DistilBERT classifying citizen complaints into municipal sectors with priority urgency.\n- **GIS Hotspot Clustering**: Spatial DBSCAN grouping under-served contiguous rural villages.\n- **OR-Tools Mathematical Optimization**: Constrained Knapsack budget optimization for maximum welfare impact.\n    ",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/api/villages": {
+      "get": {
+        "tags": [
+          "Villages"
+        ],
+        "summary": "Get Villages",
+        "description": "List rural villages of Nagpur District with search, multi-field filtering, and pagination.",
+        "operationId": "get_villages_api_villages_get",
+        "parameters": [
+          {
+            "name": "taluka",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by Nagpur Taluka / Sub-district",
+              "title": "Taluka"
+            },
+            "description": "Filter by Nagpur Taluka / Sub-district"
+          },
+          {
+            "name": "sub_district",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Alias for taluka filter",
+              "title": "Sub District"
+            },
+            "description": "Alias for taluka filter"
+          },
+          {
+            "name": "is_inhabited",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by inhabited status",
+              "title": "Is Inhabited"
+            },
+            "description": "Filter by inhabited status"
+          },
+          {
+            "name": "min_population",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Minimum population filter",
+              "title": "Min Population"
+            },
+            "description": "Minimum population filter"
+          },
+          {
+            "name": "max_population",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Maximum population filter",
+              "title": "Max Population"
+            },
+            "description": "Maximum population filter"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Search by village name or 6-digit Census code",
+              "title": "Search"
+            },
+            "description": "Search by village name or 6-digit Census code"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Page number for pagination",
+              "title": "Page"
+            },
+            "description": "Page number for pagination"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1900,
+              "minimum": 1,
+              "description": "Items per page",
+              "default": 100,
+              "title": "Limit"
+            },
+            "description": "Items per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Record offset",
+              "default": 0,
+              "title": "Offset"
+            },
+            "description": "Record offset"
+          },
+          {
+            "name": "paginated",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Whether to return full pagination metadata wrapper",
+              "default": false,
+              "title": "Paginated"
+            },
+            "description": "Whether to return full pagination metadata wrapper"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/VillageResponse"
+                      }
+                    },
+                    {
+                      "$ref": "#/components/schemas/VillageListResponse"
+                    }
+                  ],
+                  "title": "Response Get Villages Api Villages Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/villages/summary": {
+      "get": {
+        "tags": [
+          "Villages"
+        ],
+        "summary": "Get Village Summary",
+        "description": "Returns aggregated KPIs, demographic totals and infrastructure deficit counts for Nagpur District.",
+        "operationId": "get_village_summary_api_villages_summary_get",
+        "parameters": [
+          {
+            "name": "taluka",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter summary by Taluka",
+              "title": "Taluka"
+            },
+            "description": "Filter summary by Taluka"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VillageSummary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/villages/talukas": {
+      "get": {
+        "tags": [
+          "Villages"
+        ],
+        "summary": "Get Talukas",
+        "description": "List all 13 official rural talukas of Nagpur District with summary statistics.",
+        "operationId": "get_talukas_api_villages_talukas_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/villages/{village_id}": {
+      "get": {
+        "tags": [
+          "Villages"
+        ],
+        "summary": "Get Village By Id",
+        "description": "Retrieve full village profile including nested demographics and amenities.",
+        "operationId": "get_village_by_id_api_villages__village_id__get",
+        "parameters": [
+          {
+            "name": "village_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Village Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VillageResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/villages/{village_id}/demographics": {
+      "get": {
+        "tags": [
+          "Villages"
+        ],
+        "summary": "Get Village Demographics",
+        "description": "Retrieve village demographics profile (Census 2011 Primary Census Abstract).",
+        "operationId": "get_village_demographics_api_villages__village_id__demographics_get",
+        "parameters": [
+          {
+            "name": "village_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Village Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VillageDemographicsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/villages/{village_id}/amenities": {
+      "get": {
+        "tags": [
+          "Villages"
+        ],
+        "summary": "Get Village Amenities",
+        "description": "Retrieve village infrastructure and amenities status (Census 2011 Village Directory).",
+        "operationId": "get_village_amenities_api_villages__village_id__amenities_get",
+        "parameters": [
+          {
+            "name": "village_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Village Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VillageAmenitiesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects": {
+      "get": {
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Get Projects",
+        "description": "List rural development projects in Nagpur District with filtering, search, and pagination.",
+        "operationId": "get_projects_api_projects_get",
+        "parameters": [
+          {
+            "name": "village_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by Village ID",
+              "title": "Village Id"
+            },
+            "description": "Filter by Village ID"
+          },
+          {
+            "name": "sector",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by Sector (Water, Education, Healthcare, Roads, Electricity, Sanitation)",
+              "title": "Sector"
+            },
+            "description": "Filter by Sector (Water, Education, Healthcare, Roads, Electricity, Sanitation)"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by Status (Proposed, Approved, In_Progress, Completed)",
+              "title": "Status"
+            },
+            "description": "Filter by Status (Proposed, Approved, In_Progress, Completed)"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Search by project title or project code",
+              "title": "Search"
+            },
+            "description": "Search by project title or project code"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Page number",
+              "title": "Page"
+            },
+            "description": "Page number"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "description": "Items per page",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "Items per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Record offset",
+              "default": 0,
+              "title": "Offset"
+            },
+            "description": "Record offset"
+          },
+          {
+            "name": "paginated",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Return full pagination wrapper",
+              "default": false,
+              "title": "Paginated"
+            },
+            "description": "Return full pagination wrapper"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ProjectResponse"
+                      }
+                    },
+                    {
+                      "$ref": "#/components/schemas/ProjectListResponse"
+                    }
+                  ],
+                  "title": "Response Get Projects Api Projects Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Create Project",
+        "description": "Create a new rural development project for a validated Nagpur village.",
+        "operationId": "create_project_api_projects_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}": {
+      "get": {
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Get Project By Id",
+        "description": "Retrieve project details by ID.",
+        "operationId": "get_project_by_id_api_projects__project_id__get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/prediction/predict": {
+      "post": {
+        "tags": [
+          "Machine Learning Prediction"
+        ],
+        "summary": "Predict Village Priority",
+        "operationId": "predict_village_priority_api_prediction_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/prediction/metrics": {
+      "get": {
+        "tags": [
+          "Machine Learning Prediction"
+        ],
+        "summary": "Get Model Evaluation Metrics",
+        "operationId": "get_model_evaluation_metrics_api_prediction_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelMetricsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/prediction/retrain": {
+      "post": {
+        "tags": [
+          "Machine Learning Prediction"
+        ],
+        "summary": "Retrain Model",
+        "operationId": "retrain_model_api_prediction_retrain_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelMetricsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ml/predict": {
+      "post": {
+        "tags": [
+          "Machine Learning Pipeline"
+        ],
+        "summary": "Ml Predict Village Priority",
+        "description": "Supervised XGBoost inference endpoint predicting overall and sector-specific\ndevelopment priorities (0-100) across Water, Roads, Education, Healthcare, Sanitation, Electricity.",
+        "operationId": "ml_predict_village_priority_api_ml_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ml/metrics": {
+      "get": {
+        "tags": [
+          "Machine Learning Pipeline"
+        ],
+        "summary": "Ml Get Model Metrics",
+        "description": "Returns authentic XGBoost evaluation metrics (MAE, RMSE, R2, 5-Fold CV) and baseline comparisons.",
+        "operationId": "ml_get_model_metrics_api_ml_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelMetricsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ml/retrain": {
+      "post": {
+        "tags": [
+          "Machine Learning Pipeline"
+        ],
+        "summary": "Ml Retrain Model",
+        "description": "Retrains the supervised XGBoost priority model and updates database village priority cache.",
+        "operationId": "ml_retrain_model_api_ml_retrain_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelMetricsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/explainability/village/{village_id}": {
+      "get": {
+        "tags": [
+          "Explainable AI (SHAP)"
+        ],
+        "summary": "Explain Village Score",
+        "description": "Returns authentic SHAP (TreeExplainer) feature attributions for a specific village.\nExplains which infrastructure deficits (e.g. water, road access, distance to PHC)\ndrove the model's priority assessment.",
+        "operationId": "explain_village_score_api_explainability_village__village_id__get",
+        "parameters": [
+          {
+            "name": "village_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Village Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShapExplanationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/explainability/global": {
+      "get": {
+        "tags": [
+          "Explainable AI (SHAP)"
+        ],
+        "summary": "Get Global Shap Insights",
+        "description": "Computes global SHAP summary across all rural villages in Nagpur District.\nRanks the district-wide systemic bottlenecks.",
+        "operationId": "get_global_shap_insights_api_explainability_global_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/optimization/run": {
+      "post": {
+        "tags": [
+          "Budget Optimization"
+        ],
+        "summary": "Run Budget Optimization",
+        "description": "Run constrained optimization using Google OR-Tools binary integer programming.\nDetermines optimal village development investment package maximizing social benefit\nsubject to total budget, project eligibility, and prerequisite dependency constraints.",
+        "operationId": "run_budget_optimization_api_optimization_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OptimizationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OptimizationResultResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/optimization/catalogue": {
+      "get": {
+        "tags": [
+          "Budget Optimization"
+        ],
+        "summary": "Get Project Catalogue",
+        "description": "Returns candidate project catalogue with name, village, sector, cost,\npriority score, estimated beneficiaries, expected impact, eligibility and dependencies.",
+        "operationId": "get_project_catalogue_api_optimization_catalogue_get",
+        "parameters": [
+          {
+            "name": "taluka",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter projects by Nagpur taluka",
+              "title": "Taluka"
+            },
+            "description": "Filter projects by Nagpur taluka"
+          },
+          {
+            "name": "sector",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter projects by sector",
+              "title": "Sector"
+            },
+            "description": "Filter projects by sector"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/optimization/sectors": {
+      "get": {
+        "tags": [
+          "Budget Optimization"
+        ],
+        "summary": "Get Intervention Sectors",
+        "description": "Returns available developmental sectors, default weights and catalog interventions.",
+        "operationId": "get_intervention_sectors_api_optimization_sectors_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/complaints": {
+      "get": {
+        "tags": [
+          "Citizen Complaints & DistilBERT"
+        ],
+        "summary": "Get Complaints",
+        "description": "List citizen grievances filed across rural Nagpur District with filtering and pagination.",
+        "operationId": "get_complaints_api_complaints_get",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by sector category",
+              "title": "Category"
+            },
+            "description": "Filter by sector category"
+          },
+          {
+            "name": "priority",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by priority (Critical, High, Medium, Low)",
+              "title": "Priority"
+            },
+            "description": "Filter by priority (Critical, High, Medium, Low)"
+          },
+          {
+            "name": "urgency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Alias for priority",
+              "title": "Urgency"
+            },
+            "description": "Alias for priority"
+          },
+          {
+            "name": "taluka",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by sub-district / taluka",
+              "title": "Taluka"
+            },
+            "description": "Filter by sub-district / taluka"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by status (Pending, In_Progress, Resolved, Closed)",
+              "title": "Status"
+            },
+            "description": "Filter by status (Pending, In_Progress, Resolved, Closed)"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Search by complaint code or text",
+              "title": "Search"
+            },
+            "description": "Search by complaint code or text"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Page number",
+              "title": "Page"
+            },
+            "description": "Page number"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "description": "Items per page",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "Items per page"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Record offset",
+              "default": 0,
+              "title": "Offset"
+            },
+            "description": "Record offset"
+          },
+          {
+            "name": "paginated",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Return full pagination wrapper",
+              "default": false,
+              "title": "Paginated"
+            },
+            "description": "Return full pagination wrapper"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ComplaintResponse"
+                      }
+                    },
+                    {
+                      "$ref": "#/components/schemas/ComplaintListResponse"
+                    }
+                  ],
+                  "title": "Response Get Complaints Api Complaints Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Citizen Complaints & DistilBERT"
+        ],
+        "summary": "Submit Complaint",
+        "description": "Submit a citizen complaint. Automatically invokes DistilBERT classification\nto categorize the issue and assign priority urgency if not explicitly provided.",
+        "operationId": "submit_complaint_api_complaints_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComplaintCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComplaintResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/complaints/classify": {
+      "post": {
+        "tags": [
+          "Citizen Complaints & DistilBERT"
+        ],
+        "summary": "Classify Complaint Text",
+        "description": "Direct endpoint to test DistilBERT complaint classification on any text snippet.",
+        "operationId": "classify_complaint_text_api_complaints_classify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object",
+                "title": "Body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComplaintClassificationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/complaints/metrics": {
+      "get": {
+        "tags": [
+          "Citizen Complaints & DistilBERT"
+        ],
+        "summary": "Get Complaint Model Metrics",
+        "description": "Returns authentic training evaluation metrics for the complaint classification model.",
+        "operationId": "get_complaint_model_metrics_api_complaints_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/complaints/summary": {
+      "get": {
+        "tags": [
+          "Citizen Complaints & DistilBERT"
+        ],
+        "summary": "Get Complaints Summary",
+        "description": "Returns sector-wise grievance counts and urgency breakdown.",
+        "operationId": "get_complaints_summary_api_complaints_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gis/hotspots": {
+      "get": {
+        "tags": [
+          "GIS & DBSCAN Spatial Hotspots"
+        ],
+        "summary": "Get Spatial Hotspots",
+        "description": "Executes DBSCAN spatial clustering over rural villages in Nagpur District.\nIdentifies geographic corridors with co-located severe infrastructure deprivations.",
+        "operationId": "get_spatial_hotspots_api_gis_hotspots_get",
+        "parameters": [
+          {
+            "name": "eps_km",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 50.0,
+              "minimum": 2.0,
+              "description": "DBSCAN radius in kilometers",
+              "default": 12.0,
+              "title": "Eps Km"
+            },
+            "description": "DBSCAN radius in kilometers"
+          },
+          {
+            "name": "min_samples",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10,
+              "minimum": 2,
+              "description": "Minimum villages to form a cluster",
+              "default": 3,
+              "title": "Min Samples"
+            },
+            "description": "Minimum villages to form a cluster"
+          },
+          {
+            "name": "priority_threshold",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "description": "Minimum priority score to qualify as deprived",
+              "default": 48.0,
+              "title": "Priority Threshold"
+            },
+            "description": "Minimum priority score to qualify as deprived"
+          },
+          {
+            "name": "taluka",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Taluka filter",
+              "title": "Taluka"
+            },
+            "description": "Taluka filter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gis/geojson": {
+      "get": {
+        "tags": [
+          "GIS & DBSCAN Spatial Hotspots"
+        ],
+        "summary": "Get Villages Geojson",
+        "description": "Returns all rural Nagpur villages formatted as a standard GeoJSON FeatureCollection\nfor Leaflet mapping layers.",
+        "operationId": "get_villages_geojson_api_gis_geojson_get",
+        "parameters": [
+          {
+            "name": "taluka",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Taluka"
+            }
+          },
+          {
+            "name": "priority",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Priority"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/simulation/village": {
+      "post": {
+        "tags": [
+          "What-If Scenario Simulator"
+        ],
+        "summary": "Simulate Single Village",
+        "description": "Simulate what-if changes on a single village's infrastructure\nand evaluate the impact on priority score in real-time.",
+        "operationId": "simulate_single_village_api_simulation_village_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Payload"
+              },
+              "examples": {
+                "normal": {
+                  "summary": "Sample Village Intervention",
+                  "value": {
+                    "village_id": 1,
+                    "modifications": {
+                      "tap_water_coverage_pct": 95.0,
+                      "pucca_road_access": true,
+                      "latrine_coverage_pct": 90.0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/simulation/policy": {
+      "post": {
+        "tags": [
+          "What-If Scenario Simulator"
+        ],
+        "summary": "Simulate Policy Package",
+        "description": "Simulate district/taluka wide government mission implementation\n(e.g., Jal Jeevan Mission, PMGSY Road Connectivity, Swachh Bharat).",
+        "operationId": "simulate_policy_package_api_simulation_policy_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Payload"
+              },
+              "examples": {
+                "normal": {
+                  "summary": "Sample Policy Package",
+                  "value": {
+                    "taluka": "Hingna",
+                    "policy_type": "jal_jeevan_mission",
+                    "target_coverage": 90.0
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reports/district-overview": {
+      "get": {
+        "tags": [
+          "Government Decision-Support Reports"
+        ],
+        "summary": "Get District Overview Report",
+        "description": "Produces executive briefing for Nagpur District Collector and Zilla Parishad CEO.",
+        "operationId": "get_district_overview_report_api_reports_district_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reports/export/csv": {
+      "get": {
+        "tags": [
+          "Government Decision-Support Reports"
+        ],
+        "summary": "Export Villages Csv",
+        "description": "Exports full Nagpur rural village directory as a CSV download.",
+        "operationId": "export_villages_csv_api_reports_export_csv_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health Check",
+        "operationId": "health_check_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "tags": [
+          "Root"
+        ],
+        "summary": "Root Redirect",
+        "operationId": "root_redirect__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ComplaintClassificationResponse": {
+        "properties": {
+          "predicted_category": {
+            "type": "string",
+            "title": "Predicted Category"
+          },
+          "confidence_score": {
+            "type": "number",
+            "title": "Confidence Score"
+          },
+          "urgency_level": {
+            "type": "string",
+            "title": "Urgency Level"
+          },
+          "suggested_department": {
+            "type": "string",
+            "title": "Suggested Department"
+          },
+          "detected_keywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Detected Keywords"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name",
+            "default": "DistilBERT Multilingual Classifier"
+          }
+        },
+        "type": "object",
+        "required": [
+          "predicted_category",
+          "confidence_score",
+          "urgency_level",
+          "suggested_department",
+          "detected_keywords"
+        ],
+        "title": "ComplaintClassificationResponse"
+      },
+      "ComplaintCreate": {
+        "properties": {
+          "citizen_name": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Citizen Name",
+            "default": "Resident"
+          },
+          "phone_number": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone Number"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "description": "Complaint sector (Water, Roads, Electricity, Healthcare, Education, Sanitation)"
+          },
+          "raw_text": {
+            "type": "string",
+            "minLength": 5,
+            "title": "Raw Text",
+            "description": "Full complaint text description"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority",
+            "description": "Critical, High, Medium, Low",
+            "default": "Medium"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status",
+            "default": "Pending"
+          },
+          "assigned_department": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned Department"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "village_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Village Id",
+            "description": "Village ID if known"
+          },
+          "village_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Village Name",
+            "description": "Village name"
+          },
+          "taluka_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taluka Name",
+            "description": "Taluka name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "raw_text"
+        ],
+        "title": "ComplaintCreate"
+      },
+      "ComplaintListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ComplaintResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "total_pages": {
+            "type": "integer",
+            "title": "Total Pages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "limit",
+          "total_pages"
+        ],
+        "title": "ComplaintListResponse"
+      },
+      "ComplaintResponse": {
+        "properties": {
+          "citizen_name": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Citizen Name",
+            "default": "Resident"
+          },
+          "phone_number": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone Number"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "description": "Complaint sector (Water, Roads, Electricity, Healthcare, Education, Sanitation)"
+          },
+          "raw_text": {
+            "type": "string",
+            "minLength": 5,
+            "title": "Raw Text",
+            "description": "Full complaint text description"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority",
+            "description": "Critical, High, Medium, Low",
+            "default": "Medium"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status",
+            "default": "Pending"
+          },
+          "assigned_department": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned Department"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "complaint_code": {
+            "type": "string",
+            "title": "Complaint Code"
+          },
+          "village_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Village Id"
+          },
+          "village_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Village Name"
+          },
+          "taluka_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taluka Name"
+          },
+          "confidence_score": {
+            "type": "number",
+            "title": "Confidence Score",
+            "default": 0.9
+          },
+          "sentiment": {
+            "type": "string",
+            "title": "Sentiment",
+            "default": "Neutral"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At"
+          },
+          "complaint_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Complaint Id"
+          },
+          "complaint_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Complaint Text"
+          },
+          "predicted_category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Predicted Category"
+          },
+          "urgency_level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Urgency Level"
+          },
+          "filed_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filed Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "raw_text",
+          "id",
+          "complaint_code",
+          "created_at"
+        ],
+        "title": "ComplaintResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ModelMetricsResponse": {
+        "properties": {
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version",
+            "default": "1.1.0-xgboost-nagpur"
+          },
+          "target_metric": {
+            "type": "string",
+            "title": "Target Metric"
+          },
+          "rmse": {
+            "type": "number",
+            "title": "Rmse"
+          },
+          "mae": {
+            "type": "number",
+            "title": "Mae"
+          },
+          "r2_score": {
+            "type": "number",
+            "title": "R2 Score"
+          },
+          "training_samples": {
+            "type": "integer",
+            "title": "Training Samples"
+          },
+          "test_samples": {
+            "type": "integer",
+            "title": "Test Samples"
+          },
+          "feature_importances": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Feature Importances"
+          },
+          "trained_at": {
+            "type": "string",
+            "title": "Trained At"
+          },
+          "evaluation": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evaluation"
+          },
+          "baseline_comparison": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Comparison"
+          },
+          "sector_metrics": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sector Metrics"
+          },
+          "methodology_disclaimer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Methodology Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_name",
+          "target_metric",
+          "rmse",
+          "mae",
+          "r2_score",
+          "training_samples",
+          "test_samples",
+          "feature_importances",
+          "trained_at"
+        ],
+        "title": "ModelMetricsResponse"
+      },
+      "OptimizationRequest": {
+        "properties": {
+          "total_budget_lakhs": {
+            "type": "number",
+            "title": "Total Budget Lakhs",
+            "description": "Total budget ceiling in Lakhs INR",
+            "default": 500.0
+          },
+          "budget_lakhs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Lakhs"
+          },
+          "taluka_filter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taluka Filter",
+            "description": "Taluka filter or 'All'",
+            "default": "All"
+          },
+          "sector_weights": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SectorWeights"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "projects": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Projects"
+          },
+          "enforce_dependencies": {
+            "type": "boolean",
+            "title": "Enforce Dependencies",
+            "default": true
+          },
+          "enforce_mutual_exclusion": {
+            "type": "boolean",
+            "title": "Enforce Mutual Exclusion",
+            "default": false
+          },
+          "min_allocation_per_village_lakhs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Allocation Per Village Lakhs",
+            "default": 5.0
+          },
+          "max_villages_to_select": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Villages To Select"
+          }
+        },
+        "type": "object",
+        "title": "OptimizationRequest"
+      },
+      "OptimizationResultResponse": {
+        "properties": {
+          "selected_projects": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Selected Projects"
+          },
+          "rejected_projects": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Rejected Projects"
+          },
+          "total_cost": {
+            "type": "number",
+            "title": "Total Cost"
+          },
+          "remaining_budget": {
+            "type": "number",
+            "title": "Remaining Budget"
+          },
+          "estimated_beneficiaries": {
+            "type": "integer",
+            "title": "Estimated Beneficiaries"
+          },
+          "objective_value": {
+            "type": "number",
+            "title": "Objective Value"
+          },
+          "solver_status": {
+            "type": "string",
+            "title": "Solver Status"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "total_budget_lakhs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Budget Lakhs"
+          },
+          "total_allocated_lakhs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Allocated Lakhs"
+          },
+          "remaining_budget_lakhs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remaining Budget Lakhs"
+          },
+          "taluka_filter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taluka Filter",
+            "default": "All"
+          },
+          "villages_funded_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Villages Funded Count"
+          },
+          "total_beneficiaries": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Beneficiaries"
+          },
+          "overall_district_impact_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overall District Impact Score"
+          },
+          "allocations": {
+            "items": {
+              "$ref": "#/components/schemas/VillageAllocation"
+            },
+            "type": "array",
+            "title": "Allocations"
+          },
+          "sector_breakdown": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Sector Breakdown"
+          },
+          "taluka_breakdown": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taluka Breakdown"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status",
+            "default": "OPTIMAL"
+          },
+          "execution_time_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Execution Time Ms"
+          },
+          "selected_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Count"
+          },
+          "rejected_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejected Count"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_cost",
+          "remaining_budget",
+          "estimated_beneficiaries",
+          "objective_value",
+          "solver_status"
+        ],
+        "title": "OptimizationResultResponse"
+      },
+      "PredictionRequest": {
+        "properties": {
+          "village_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Village Id"
+          },
+          "village_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Village Code"
+          },
+          "village_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Village Name"
+          },
+          "taluka_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taluka Name"
+          },
+          "population_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Population Total"
+          },
+          "households": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Households"
+          },
+          "literacy_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Literacy Rate"
+          },
+          "sc_population": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sc Population"
+          },
+          "st_population": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "St Population"
+          },
+          "child_population_0_6": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Child Population 0 6"
+          },
+          "drinking_water": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Drinking Water"
+          },
+          "tap_water_treated": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tap Water Treated"
+          },
+          "tap_water_untreated": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tap Water Untreated"
+          },
+          "covered_well": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Covered Well"
+          },
+          "hand_pump": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hand Pump"
+          },
+          "tube_well": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tube Well"
+          },
+          "primary_schools_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primary Schools Count"
+          },
+          "middle_schools_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Middle Schools Count"
+          },
+          "secondary_schools_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secondary Schools Count"
+          },
+          "primary_health_centres": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primary Health Centres"
+          },
+          "primary_health_sub_centres": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primary Health Sub Centres"
+          },
+          "community_health_centres": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Community Health Centres"
+          },
+          "dispensaries": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dispensaries"
+          },
+          "hospitals": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hospitals"
+          },
+          "electricity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Electricity"
+          },
+          "electricity_domestic_hours": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Electricity Domestic Hours"
+          },
+          "electricity_agricultural": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Electricity Agricultural"
+          },
+          "sanitation": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sanitation"
+          },
+          "drainage_closed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Drainage Closed"
+          },
+          "drainage_open": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Drainage Open"
+          },
+          "road_connectivity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Road Connectivity"
+          },
+          "pucca_road": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pucca Road"
+          },
+          "public_bus_service": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Public Bus Service"
+          },
+          "tap_water_coverage_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tap Water Coverage Pct"
+          },
+          "electricity_domestic_hrs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Electricity Domestic Hrs"
+          },
+          "pucca_road_access": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pucca Road Access"
+          },
+          "latrine_coverage_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latrine Coverage Pct"
+          },
+          "distance_to_phc_km": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance To Phc Km"
+          },
+          "primary_school_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primary School Count"
+          },
+          "total_population": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Population"
+          },
+          "distance_to_subdistrict_hq_km": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance To Subdistrict Hq Km"
+          },
+          "bus_service_available": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bus Service Available"
+          }
+        },
+        "type": "object",
+        "title": "PredictionRequest"
+      },
+      "PredictionResponse": {
+        "properties": {
+          "village_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Village Id"
+          },
+          "village_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Village Name",
+            "default": "Simulated Village"
+          },
+          "taluka_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taluka Name",
+            "default": "Nagpur Rural"
+          },
+          "predicted_priority_score": {
+            "type": "number",
+            "title": "Predicted Priority Score"
+          },
+          "priority_category": {
+            "type": "string",
+            "title": "Priority Category"
+          },
+          "urgency_rank": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Urgency Rank"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version",
+            "default": "1.1.0-xgboost-nagpur"
+          },
+          "prediction_timestamp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prediction Timestamp"
+          },
+          "sector_priority_scores": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Sector Priority Scores"
+          },
+          "sector_categories": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Sector Categories"
+          },
+          "sector_breakdown": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/SectorScoreItem"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sector Breakdown"
+          },
+          "feature_contributions": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feature Contributions"
+          },
+          "target_label_methodology": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Label Methodology"
+          }
+        },
+        "type": "object",
+        "required": [
+          "predicted_priority_score",
+          "priority_category"
+        ],
+        "title": "PredictionResponse"
+      },
+      "ProjectCreate": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Title",
+            "description": "Project title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "sector": {
+            "type": "string",
+            "title": "Sector",
+            "description": "Development sector (Water, Education, Healthcare, Roads, Electricity, Sanitation)"
+          },
+          "estimated_cost": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Estimated Cost",
+            "description": "Estimated project cost in INR"
+          },
+          "allocated_budget": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allocated Budget",
+            "default": 0.0
+          },
+          "priority_score": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority Score",
+            "default": 50.0
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status",
+            "default": "Proposed"
+          },
+          "beneficiaries_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Beneficiaries Count",
+            "default": 0
+          },
+          "target_completion_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Completion Date"
+          },
+          "village_id": {
+            "type": "integer",
+            "title": "Village Id",
+            "description": "Target village database ID"
+          },
+          "project_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Code",
+            "description": "Unique project code (auto-generated if omitted)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "sector",
+          "estimated_cost",
+          "village_id"
+        ],
+        "title": "ProjectCreate"
+      },
+      "ProjectListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "total_pages": {
+            "type": "integer",
+            "title": "Total Pages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "limit",
+          "total_pages"
+        ],
+        "title": "ProjectListResponse"
+      },
+      "ProjectResponse": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Title",
+            "description": "Project title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "sector": {
+            "type": "string",
+            "title": "Sector",
+            "description": "Development sector (Water, Education, Healthcare, Roads, Electricity, Sanitation)"
+          },
+          "estimated_cost": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Estimated Cost",
+            "description": "Estimated project cost in INR"
+          },
+          "allocated_budget": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allocated Budget",
+            "default": 0.0
+          },
+          "priority_score": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority Score",
+            "default": 50.0
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status",
+            "default": "Proposed"
+          },
+          "beneficiaries_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Beneficiaries Count",
+            "default": 0
+          },
+          "target_completion_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Completion Date"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "project_code": {
+            "type": "string",
+            "title": "Project Code"
+          },
+          "village_id": {
+            "type": "integer",
+            "title": "Village Id"
+          },
+          "village_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Village Name"
+          },
+          "sub_district": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sub District"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "sector",
+          "estimated_cost",
+          "id",
+          "project_code",
+          "village_id",
+          "created_at"
+        ],
+        "title": "ProjectResponse"
+      },
+      "SectorScoreItem": {
+        "properties": {
+          "sector": {
+            "type": "string",
+            "title": "Sector"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sector",
+          "score",
+          "category"
+        ],
+        "title": "SectorScoreItem"
+      },
+      "SectorWeights": {
+        "properties": {
+          "water": {
+            "type": "number",
+            "title": "Water",
+            "default": 0.25
+          },
+          "roads": {
+            "type": "number",
+            "title": "Roads",
+            "default": 0.2
+          },
+          "sanitation": {
+            "type": "number",
+            "title": "Sanitation",
+            "default": 0.18
+          },
+          "healthcare": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Healthcare",
+            "default": 0.17
+          },
+          "health": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Health"
+          },
+          "education": {
+            "type": "number",
+            "title": "Education",
+            "default": 0.1
+          },
+          "electricity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Electricity",
+            "default": 0.1
+          },
+          "power": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Power"
+          }
+        },
+        "type": "object",
+        "title": "SectorWeights"
+      },
+      "ShapExplanationResponse": {
+        "properties": {
+          "village_id": {
+            "type": "integer",
+            "title": "Village Id"
+          },
+          "village_name": {
+            "type": "string",
+            "title": "Village Name"
+          },
+          "taluka_name": {
+            "type": "string",
+            "title": "Taluka Name"
+          },
+          "base_value": {
+            "type": "number",
+            "title": "Base Value"
+          },
+          "predicted_priority_score": {
+            "type": "number",
+            "title": "Predicted Priority Score"
+          },
+          "shap_values": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Shap Values"
+          },
+          "top_deficits": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Top Deficits"
+          },
+          "top_strengths": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Top Strengths"
+          }
+        },
+        "type": "object",
+        "required": [
+          "village_id",
+          "village_name",
+          "taluka_name",
+          "base_value",
+          "predicted_priority_score",
+          "shap_values",
+          "top_deficits",
+          "top_strengths"
+        ],
+        "title": "ShapExplanationResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VillageAllocation": {
+        "properties": {
+          "village_id": {
+            "type": "integer",
+            "title": "Village Id"
+          },
+          "village_code": {
+            "type": "string",
+            "title": "Village Code"
+          },
+          "village_name": {
+            "type": "string",
+            "title": "Village Name"
+          },
+          "taluka_name": {
+            "type": "string",
+            "title": "Taluka Name"
+          },
+          "population": {
+            "type": "integer",
+            "title": "Population"
+          },
+          "priority_score": {
+            "type": "number",
+            "title": "Priority Score"
+          },
+          "allocated_budget_lakhs": {
+            "type": "number",
+            "title": "Allocated Budget Lakhs"
+          },
+          "recommended_interventions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Recommended Interventions"
+          },
+          "expected_score_improvement": {
+            "type": "number",
+            "title": "Expected Score Improvement"
+          },
+          "benefit_cost_ratio": {
+            "type": "number",
+            "title": "Benefit Cost Ratio"
+          }
+        },
+        "type": "object",
+        "required": [
+          "village_id",
+          "village_code",
+          "village_name",
+          "taluka_name",
+          "population",
+          "priority_score",
+          "allocated_budget_lakhs",
+          "recommended_interventions",
+          "expected_score_improvement",
+          "benefit_cost_ratio"
+        ],
+        "title": "VillageAllocation"
+      },
+      "VillageAmenitiesResponse": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "village_id": {
+            "type": "integer",
+            "title": "Village Id"
+          },
+          "drinking_water": {
+            "type": "integer",
+            "title": "Drinking Water",
+            "default": 0
+          },
+          "tap_water_treated": {
+            "type": "integer",
+            "title": "Tap Water Treated",
+            "default": 0
+          },
+          "tap_water_untreated": {
+            "type": "integer",
+            "title": "Tap Water Untreated",
+            "default": 0
+          },
+          "covered_well": {
+            "type": "integer",
+            "title": "Covered Well",
+            "default": 0
+          },
+          "hand_pump": {
+            "type": "integer",
+            "title": "Hand Pump",
+            "default": 0
+          },
+          "tube_well": {
+            "type": "integer",
+            "title": "Tube Well",
+            "default": 0
+          },
+          "education_facilities": {
+            "type": "integer",
+            "title": "Education Facilities",
+            "default": 0
+          },
+          "primary_schools_count": {
+            "type": "integer",
+            "title": "Primary Schools Count",
+            "default": 0
+          },
+          "middle_schools_count": {
+            "type": "integer",
+            "title": "Middle Schools Count",
+            "default": 0
+          },
+          "secondary_schools_count": {
+            "type": "integer",
+            "title": "Secondary Schools Count",
+            "default": 0
+          },
+          "senior_secondary_schools_count": {
+            "type": "integer",
+            "title": "Senior Secondary Schools Count",
+            "default": 0
+          },
+          "colleges_count": {
+            "type": "integer",
+            "title": "Colleges Count",
+            "default": 0
+          },
+          "medical_facilities": {
+            "type": "integer",
+            "title": "Medical Facilities",
+            "default": 0
+          },
+          "primary_health_centres": {
+            "type": "integer",
+            "title": "Primary Health Centres",
+            "default": 0
+          },
+          "primary_health_sub_centres": {
+            "type": "integer",
+            "title": "Primary Health Sub Centres",
+            "default": 0
+          },
+          "community_health_centres": {
+            "type": "integer",
+            "title": "Community Health Centres",
+            "default": 0
+          },
+          "dispensaries": {
+            "type": "integer",
+            "title": "Dispensaries",
+            "default": 0
+          },
+          "hospitals": {
+            "type": "integer",
+            "title": "Hospitals",
+            "default": 0
+          },
+          "electricity": {
+            "type": "integer",
+            "title": "Electricity",
+            "default": 0
+          },
+          "electricity_domestic_hours": {
+            "type": "integer",
+            "title": "Electricity Domestic Hours",
+            "default": 12
+          },
+          "electricity_agricultural": {
+            "type": "integer",
+            "title": "Electricity Agricultural",
+            "default": 0
+          },
+          "sanitation": {
+            "type": "integer",
+            "title": "Sanitation",
+            "default": 0
+          },
+          "drainage_closed": {
+            "type": "integer",
+            "title": "Drainage Closed",
+            "default": 0
+          },
+          "drainage_open": {
+            "type": "integer",
+            "title": "Drainage Open",
+            "default": 0
+          },
+          "community_toilet": {
+            "type": "integer",
+            "title": "Community Toilet",
+            "default": 0
+          },
+          "road_connectivity": {
+            "type": "integer",
+            "title": "Road Connectivity",
+            "default": 0
+          },
+          "pucca_road": {
+            "type": "integer",
+            "title": "Pucca Road",
+            "default": 0
+          },
+          "public_bus_service": {
+            "type": "integer",
+            "title": "Public Bus Service",
+            "default": 0
+          },
+          "post_office": {
+            "type": "integer",
+            "title": "Post Office",
+            "default": 0
+          },
+          "banking_facility": {
+            "type": "integer",
+            "title": "Banking Facility",
+            "default": 0
+          },
+          "pin_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pin Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "village_id"
+        ],
+        "title": "VillageAmenitiesResponse"
+      },
+      "VillageDemographicsResponse": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "village_id": {
+            "type": "integer",
+            "title": "Village Id"
+          },
+          "households": {
+            "type": "integer",
+            "title": "Households",
+            "default": 0
+          },
+          "population_total": {
+            "type": "integer",
+            "title": "Population Total",
+            "default": 0
+          },
+          "male_population": {
+            "type": "integer",
+            "title": "Male Population",
+            "default": 0
+          },
+          "female_population": {
+            "type": "integer",
+            "title": "Female Population",
+            "default": 0
+          },
+          "child_population_0_6": {
+            "type": "integer",
+            "title": "Child Population 0 6",
+            "default": 0
+          },
+          "sc_population": {
+            "type": "integer",
+            "title": "Sc Population",
+            "default": 0
+          },
+          "st_population": {
+            "type": "integer",
+            "title": "St Population",
+            "default": 0
+          },
+          "literates_total": {
+            "type": "integer",
+            "title": "Literates Total",
+            "default": 0
+          },
+          "literates_male": {
+            "type": "integer",
+            "title": "Literates Male",
+            "default": 0
+          },
+          "literates_female": {
+            "type": "integer",
+            "title": "Literates Female",
+            "default": 0
+          },
+          "literacy_rate": {
+            "type": "number",
+            "title": "Literacy Rate",
+            "default": 0.0
+          },
+          "total_workers": {
+            "type": "integer",
+            "title": "Total Workers",
+            "default": 0
+          },
+          "agricultural_workers": {
+            "type": "integer",
+            "title": "Agricultural Workers",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "village_id"
+        ],
+        "title": "VillageDemographicsResponse"
+      },
+      "VillageListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/VillageResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "total_pages": {
+            "type": "integer",
+            "title": "Total Pages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "limit",
+          "total_pages"
+        ],
+        "title": "VillageListResponse"
+      },
+      "VillageResponse": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "village_code": {
+            "type": "string",
+            "title": "Village Code"
+          },
+          "village_name": {
+            "type": "string",
+            "title": "Village Name"
+          },
+          "district": {
+            "type": "string",
+            "title": "District",
+            "default": "Nagpur"
+          },
+          "sub_district": {
+            "type": "string",
+            "title": "Sub District"
+          },
+          "sub_district_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sub District Code"
+          },
+          "area_hectares": {
+            "type": "number",
+            "title": "Area Hectares",
+            "default": 0.0
+          },
+          "area_sq_km": {
+            "type": "number",
+            "title": "Area Sq Km",
+            "default": 0.0
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "is_inhabited": {
+            "type": "boolean",
+            "title": "Is Inhabited",
+            "default": true
+          },
+          "is_rural": {
+            "type": "boolean",
+            "title": "Is Rural",
+            "default": true
+          },
+          "census_year": {
+            "type": "integer",
+            "title": "Census Year",
+            "default": 2011
+          },
+          "demographics": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VillageDemographicsResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "amenities": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VillageAmenitiesResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "taluka_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taluka Name"
+          },
+          "total_population": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Population"
+          },
+          "literacy_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Literacy Rate"
+          },
+          "predicted_priority_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Predicted Priority Score"
+          },
+          "priority_category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority Category"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "village_code",
+          "village_name",
+          "sub_district"
+        ],
+        "title": "VillageResponse"
+      },
+      "VillageSummary": {
+        "properties": {
+          "total_villages": {
+            "type": "integer",
+            "title": "Total Villages"
+          },
+          "inhabited_villages": {
+            "type": "integer",
+            "title": "Inhabited Villages"
+          },
+          "uninhabited_villages": {
+            "type": "integer",
+            "title": "Uninhabited Villages"
+          },
+          "total_rural_population": {
+            "type": "integer",
+            "title": "Total Rural Population"
+          },
+          "average_literacy_rate": {
+            "type": "number",
+            "title": "Average Literacy Rate"
+          },
+          "talukas_covered": {
+            "type": "integer",
+            "title": "Talukas Covered"
+          },
+          "taluka_breakdown": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Taluka Breakdown"
+          },
+          "total_population": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Population"
+          },
+          "talukas_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Talukas Count"
+          },
+          "avg_priority_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Priority Score"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_villages",
+          "inhabited_villages",
+          "uninhabited_villages",
+          "total_rural_population",
+          "average_literacy_rate",
+          "talukas_covered",
+          "taluka_breakdown"
+        ],
+        "title": "VillageSummary"
+      }
+    }
+  }
+}

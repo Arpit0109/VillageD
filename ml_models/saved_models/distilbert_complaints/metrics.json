@@ -1,0 +1,151 @@
+{
+  "model": "distilbert-base-multilingual-cased",
+  "timestamp": "2026-11-23T21:38:10Z",
+  "training_samples": 252,
+  "validation_samples": 54,
+  "test_samples": 54,
+  "total_epochs": 4,
+  "batch_size": 16,
+  "max_length": 64,
+  "learning_rate": 3e-05,
+  "test_metrics": {
+    "accuracy": 0.4444,
+    "macro_precision": 0.555,
+    "macro_recall": 0.4444,
+    "macro_f1": 0.4628,
+    "test_loss": 1.6395
+  },
+  "per_class_metrics": {
+    "Water": {
+      "precision": 1.0,
+      "recall": 0.4444,
+      "f1_score": 0.6154
+    },
+    "Roads": {
+      "precision": 0.6,
+      "recall": 0.3333,
+      "f1_score": 0.4286
+    },
+    "Education": {
+      "precision": 0.5,
+      "recall": 0.5556,
+      "f1_score": 0.5263
+    },
+    "Healthcare": {
+      "precision": 0.6667,
+      "recall": 0.4444,
+      "f1_score": 0.5333
+    },
+    "Sanitation": {
+      "precision": 0.2632,
+      "recall": 0.5556,
+      "f1_score": 0.3571
+    },
+    "Electricity": {
+      "precision": 0.3,
+      "recall": 0.3333,
+      "f1_score": 0.3158
+    }
+  },
+  "confusion_matrix": [
+    [
+      4,
+      0,
+      0,
+      0,
+      3,
+      2
+    ],
+    [
+      0,
+      3,
+      1,
+      0,
+      4,
+      1
+    ],
+    [
+      0,
+      0,
+      5,
+      1,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      3,
+      4,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      5,
+      2
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      4,
+      3
+    ]
+  ],
+  "categories": [
+    "Water",
+    "Roads",
+    "Education",
+    "Healthcare",
+    "Sanitation",
+    "Electricity"
+  ],
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.7976,
+      "val_loss": 1.7867,
+      "val_accuracy": 0.2037,
+      "val_precision": 0.2347,
+      "val_recall": 0.2037,
+      "val_f1": 0.1217,
+      "duration_sec": 52.7
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.7302,
+      "val_loss": 1.747,
+      "val_accuracy": 0.3704,
+      "val_precision": 0.4564,
+      "val_recall": 0.3704,
+      "val_f1": 0.3528,
+      "duration_sec": 59.7
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.6311,
+      "val_loss": 1.6565,
+      "val_accuracy": 0.4259,
+      "val_precision": 0.504,
+      "val_recall": 0.4259,
+      "val_f1": 0.4175,
+      "duration_sec": 57.3
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.4899,
+      "val_loss": 1.6026,
+      "val_accuracy": 0.3889,
+      "val_precision": 0.4312,
+      "val_recall": 0.3889,
+      "val_f1": 0.3748,
+      "duration_sec": 57.2
+    }
+  ],
+  "training_duration_seconds": 359.81
+}

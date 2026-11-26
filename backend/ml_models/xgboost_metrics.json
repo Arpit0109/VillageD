@@ -1,0 +1,24 @@
+{
+  "model_name": "GradientBoostingRegressor (scikit-learn GBDT)",
+  "target_metric": "Village Development Priority Score (0-100)",
+  "rmse": 3.8988,
+  "mae": 3.5826,
+  "r2_score": 0.7042,
+  "training_samples": 104,
+  "test_samples": 26,
+  "feature_importances": {
+    "tap_water_coverage_pct": 0.363,
+    "pucca_road_access": 0.1183,
+    "latrine_coverage_pct": 0.095,
+    "distance_to_subdistrict_hq_km": 0.0929,
+    "distance_to_phc_km": 0.0927,
+    "total_population": 0.0587,
+    "electricity_agri_hrs": 0.0534,
+    "electricity_domestic_hrs": 0.051,
+    "literacy_rate": 0.0364,
+    "bus_service_available": 0.0324,
+    "solid_waste_management": 0.0034,
+    "primary_school_count": 0.0029
+  },
+  "trained_at": "2026-11-20 12:59:51 UTC"
+}

@@ -1,0 +1,371 @@
+﻿id,text,category,language,severity,taluka,is_edge_case
+1,Main drinking water borewell has broken down and women must walk 2 km daily.,Water,en,High,Nagpur Rural,False
+2,Tap water supplied through Gram Panchayat pipeline is muddy and smells like sewage.,Water,en,High,Hingna,False
+3,"Water pipeline burst near the village temple, causing water wastage and flooding.",Water,en,Medium,Kamptee,False
+4,Overhead drinking water tank has not been cleaned or chlorinated for over six months.,Water,en,Medium,Katol,False
+5,Community well dried up completely; immediate water tanker supply is urgently needed.,Water,en,High,Narkhed,False
+6,Handpump cylinder is broken in Ward 3 and no water is coming out.,Water,en,Medium,Savner,False
+7,Drinking water is only supplied for 15 minutes every three days in Dalit basti.,Water,en,High,Kalameshwar,False
+8,Fluoride and salinity in borewell water causing joint pain among villagers.,Water,en,High,Ramtek,False
+9,Submersible motor at the community reservoir got burnt due to power fluctuations.,Water,en,High,Mauda,False
+10,Public water standpost valve is leaking heavily and needs replacement.,Water,en,Low,Parseoni,False
+11,Water filter plant installed under Jal Jeevan Mission is non-functional.,Water,en,Medium,Umred,False
+12,"Cattle drinking trough has no water connection, farmers facing severe crisis.",Water,en,Low,Kuhi,False
+13,Pipeline connection requested six months ago for new layout is still pending.,Water,en,Low,Bhiwapur,False
+14,Contaminated pond water is mixing with village drinking supply after heavy rain.,Water,en,High,Nagpur Rural,False
+15,"Borewell depth is insufficient, drying up before peak summer months.",Water,en,Medium,Hingna,False
+16,Public handpump handle is cracked and poses risk of injury to children.,Water,en,Low,Kamptee,False
+17,Chlorine tablets not provided by health department for household purification.,Water,en,Low,Katol,False
+18,Water billing dispute between panchayat and MJP has cut off bulk water supply.,Water,en,High,Narkhed,False
+19,Drain water leaking into the underground drinking water storage sump.,Water,en,High,Savner,False
+20,"Jal Jeevan Mission contractor left pipeline digging open, no water connection provided.",Water,en,Medium,Kalameshwar,False
+21,गावातील मुख्य हातपंप गेल्या आठवड्यापासून बंद पडला असून पिण्याच्या पाण्याचे हाल होत आहेत.,Water,mr,High,Ramtek,False
+22,ग्रामपंचायतीच्या नळाला अत्यंत गढूळ आणि दुर्गंधीयुक्त पाणी येत असून आजार पसरत आहेत.,Water,mr,High,Mauda,False
+23,मंदिरासमोरील मुख्य पिण्याच्या पाण्याची पाईपलाईन फुटल्याने लाखो लिटर पाणी वाया जात आहे.,Water,mr,Medium,Parseoni,False
+24,"गावातील पाण्याच्या टाकीची स्वच्छता गेल्या सहा महिन्यांपासून झालेली नाही, गाळ साचला आहे.",Water,mr,Medium,Umred,False
+25,उन्हाळ्यामुळे सार्वजनिक विहीर कोरडी पडली असून तातडीने पिण्याच्या पाण्याचा टँकर सुरू करा.,Water,mr,High,Kuhi,False
+26,वार्ड क्रमांक २ मधील हातपंपाचे हँडल तुटल्याने महिलांना शेतातून पाणी आणावे लागत आहे.,Water,mr,Medium,Bhiwapur,False
+27,"दलित वस्तीमध्ये आठवड्यातून एकदाच फक्त अर्धा तास पाणी सोडले जात आहे, हा अन्याय दूर करा.",Water,mr,High,Nagpur Rural,False
+28,बोअरवेलच्या पाण्यामध्ये पांढरा थर आणि क्षाराचे प्रमाण जास्त असल्याने पोटाचे विकार वाढले आहेत.,Water,mr,High,Hingna,False
+29,जलकुंभाची सबमर्सिबल मोटार जळाली असून नवीन मोटार बसवण्याची मागणी आहे.,Water,mr,High,Kamptee,False
+30,"सार्वजनिक नळाची तोटी तुटल्याने पाणी रस्त्यावर वाहत आहे, नवीन तोटी बसवावी.",Water,mr,Low,Katol,False
+31,जलजीवन मिशन अंतर्गत बसवलेले फिल्टर प्लांट उद्घाटनापासून बंद अवस्थेत पडून आहे.,Water,mr,Medium,Narkhed,False
+32,"गुरांच्या पिण्याच्या पाण्याच्या हौदात पाणी सोडले जात नाही, शेतकऱ्यांची अडचण होत आहे.",Water,mr,Low,Savner,False
+33,नवीन वस्तीतील नळजोडणीसाठी अर्ज करून सहा महिने झाले तरी पाईपलाईन टाकली नाही.,Water,mr,Low,Kalameshwar,False
+34,पावसाचे सांडपाणी पिण्याच्या पाण्याच्या विहिरीत मिसळत असल्याने आरोग्याला गंभीर धोका आहे.,Water,mr,High,Ramtek,False
+35,"गावातील बोअरवेलची खोली कमी असल्याने मार्च महिन्यातच पाणी आटले आहे, नवीन बोअरवेल द्या.",Water,mr,Medium,Mauda,False
+36,हातपंपाचे हँडल सैल झाले असून लहान मुलांना पाणी भरताना इजा होण्याची भीती आहे.,Water,mr,Low,Parseoni,False
+37,आरोग्य विभागाकडून विहिरीत टाकण्यासाठी टीसीएल (ब्लिचिंग पावडर) उपलब्ध करून दिलेली नाही.,Water,mr,Low,Umred,False
+38,"वीज बिल न भरल्याने महावितरणने नळ योजनेचा वीजपुरवठा खंडित केला आहे, गाव तहानलेला आहे.",Water,mr,High,Kuhi,False
+39,उघड्या गटाराचे पाणी पिण्याच्या पाण्याच्या पाईपलाईनच्या गळतीतून आत ओढले जात आहे.,Water,mr,High,Bhiwapur,False
+40,जलजीवन योजनेचे खड्डे रस्त्यात तसेच उघडे सोडले असून काम अपूर्ण ठेवले आहे.,Water,mr,Medium,Nagpur Rural,False
+41,गांव के मुख्य बोरवेल का पंप खराब हो गया है और लोगों को पीने के पानी के लिए दूर जाना पड़ रहा है।,Water,hi,High,Hingna,False
+42,नल से बदबूदार और पीला गंदा पानी आ रहा है जिससे गांव में उल्टी-दस्त की शिकायत बढ़ रही है।,Water,hi,High,Kamptee,False
+43,मेन रोड पर पानी की पाइपलाइन फूट गई है और सड़क पर जलभराव हो गया है।,Water,hi,Medium,Katol,False
+44,"गांव की पानी की बड़ी टंकी की सफाई पिछले कई महीनों से नहीं हुई है, अंदर काई जम गई है।",Water,hi,Medium,Narkhed,False
+45,"गर्मी शुरू होते ही गांव का कुआं सूख गया है, तत्काल पानी का टैंकर भिजवाया जाए।",Water,hi,High,Savner,False
+46,"वार्ड नंबर ४ का हैंडपंप पिछले एक पखवाड़े से बंद पड़ा है, मरम्मत की सख्त जरूरत है।",Water,hi,Medium,Kalameshwar,False
+47,"बस्ती में केवल हफ्ते में दो बार ही पानी की सप्लाई होती है, पर्याप्त पानी नहीं मिलता।",Water,hi,High,Ramtek,False
+48,हैंडपंप का पानी बहुत खारा है जिससे ग्रामीणों को पथरी और जोड़ों की समस्या हो रही है।,Water,hi,High,Mauda,False
+49,जलमीनार की मोटर जल गई है और पूरा गांव पिछले तीन दिनों से प्यासा बैठा है।,Water,hi,High,Parseoni,False
+50,सार्वजनिक नल का वाल्व खराब है और लगातार पानी बहकर बर्बाद हो रहा है।,Water,hi,Low,Umred,False
+51,हर घर जल योजना के तहत बना वाटर प्यूरीफायर प्लांट पिछले छह माह से बंद है।,Water,hi,Medium,Kuhi,False
+52,"पशुओं के पानी पीने की नाद में पानी नहीं भरा जा रहा है, चरवाहे परेशान हैं।",Water,hi,Low,Bhiwapur,False
+53,नल कनेक्शन के लिए शुल्क जमा करने के बाद भी अभी तक पाइपलाइन नहीं जोड़ी गई।,Water,hi,Low,Nagpur Rural,False
+54,"बारिश का गंदा पानी रिसकर पीने के पानी के स्रोत में जा रहा है, महामारी का खतरा है।",Water,hi,High,Hingna,False
+55,"गांव में भूजल स्तर गिर गया है, पुराने हैंडपंप हवा फेंक रहे हैं, नया बोर कराया जाए।",Water,hi,Medium,Kamptee,False
+56,"हैंडपंप का स्टैंड उखड़ गया है, बच्चे पानी भरते समय गिर सकते हैं।",Water,hi,Low,Katol,False
+57,"ग्राम पंचायत में क्लोरीन की गोलियां नहीं बांटी जा रही हैं, पानी शुद्ध करने का साधन नहीं।",Water,hi,Low,Narkhed,False
+58,बिजली कटने के कारण वाटर वर्क्स की मोटर नहीं चल पा रही और जल आपूर्ति ठप है।,Water,hi,High,Savner,False
+59,नाली के पास से गुजर रही पानी की पाइपलाइन में लीकेज होने से दूषित पानी आ रहा है।,Water,hi,High,Kalameshwar,False
+60,"पाइपलाइन डालने के बाद ठेकेदार ने सड़क की खुदाई वैसे ही छोड़ दी, पानी भी चालू नहीं किया।",Water,hi,Medium,Ramtek,False
+61,Approach road connecting village to national highway has massive dangerous potholes.,Roads,en,High,Mauda,False
+62,"Small bridge culvert washed away during recent flash flood, cutting off village completely.",Roads,en,High,Parseoni,False
+63,Gravel road connecting farm land is completely muddy and bullock carts cannot pass.,Roads,en,Medium,Umred,False
+64,State transport bus service stopped entering village because of craters on access road.,Roads,en,High,Kuhi,False
+65,Concrete road inside village cracked and sinking near the primary school gate.,Roads,en,Medium,Bhiwapur,False
+66,"Street between Ward 1 and 2 has no asphalt, dust causing respiratory issues in dry weather.",Roads,en,Low,Nagpur Rural,False
+67,Rainwater waterlogging on main village square makes it impossible for pedestrians to walk.,Roads,en,Medium,Hingna,False
+68,Overloaded sugarcane trucks completely destroyed newly laid tar road within two months.,Roads,en,Medium,Kamptee,False
+69,Speed breakers urgently needed near school crossing where vehicles speed dangerously.,Roads,en,Medium,Katol,False
+70,Lack of guard rails along canal road posing serious risk of vehicles falling into deep canal.,Roads,en,High,Narkhed,False
+71,Broken slab over drainage culvert left open without warning signs on the highway junction.,Roads,en,High,Savner,False
+72,Connecting road between two adjacent villages is unpaved and full of sharp loose stones.,Roads,en,Low,Kalameshwar,False
+73,Street signage and reflective road studs missing along sharp hilly turns near village.,Roads,en,Low,Ramtek,False
+74,Landslide debris partially blocking the ghat approach road to the tribal hamlet.,Roads,en,High,Mauda,False
+75,"Contractor abandoned asphalt road work halfway, leaving sharp stones exposed for tyres.",Roads,en,Medium,Parseoni,False
+76,Tree fallen across village bypass road blocking ambulance movement.,Roads,en,High,Umred,False
+77,Lack of footpath forcing school children to walk on highway shoulder alongside speeding traffic.,Roads,en,Medium,Kuhi,False
+78,Narrow causeway overflows every time it rains more than two inches.,Roads,en,High,Bhiwapur,False
+79,Road widening project demolished drainage line without rebuilding storm drains.,Roads,en,Medium,Nagpur Rural,False
+80,No street paving in newly settled extension colony of daily wage agricultural workers.,Roads,en,Low,Hingna,False
+81,गावाला जोडणारा मुख्य डांबरी रस्ता पूर्ण उखडला असून जागोजागी मोठे खड्डे पडले आहेत.,Roads,mr,High,Kamptee,False
+82,पावसात नाल्यावरील जुना सिमेंटचा पूल खचल्याने गावाचा इतर गावांशी संपर्क पूर्णपणे तुटला आहे.,Roads,mr,High,Katol,False
+83,शेतरस्त्यावर प्रचंड चिखल झाल्याने शेतकऱ्यांना ट्रॅक्टर व बैलगाडी नेणे अशक्य झाले आहे.,Roads,mr,Medium,Narkhed,False
+84,रस्त्याची अत्यंत दुरवस्था झाल्यामुळे एसटी महामंडळाने गावात बस पाठवणे बंद केले आहे.,Roads,mr,High,Savner,False
+85,गावातील अंतर्गत सिमेंट काँक्रीट रस्त्याला मोठ्या भेगा पडल्या असून रस्ता खचत आहे.,Roads,mr,Medium,Kalameshwar,False
+86,आठवडी बाजार भरणाऱ्या रस्त्यावर डांबरीकरण नसल्याने प्रचंड धूळ उडत असून त्रास होत आहे.,Roads,mr,Low,Ramtek,False
+87,"ग्रामपंचायत कार्यालयासमोर पावसाचे पाणी साचून तळे तयार होते, पायी चालणेही अशक्य आहे.",Roads,mr,Medium,Mauda,False
+88,वाळूच्या आणि उसाच्या ओव्हरलोड डंपरमुळे नुकताच तयार झालेला रस्ता दोन महिन्यात उखडला.,Roads,mr,Medium,Parseoni,False
+89,जिल्हा परिषद शाळेसमोर वेगमर्यादा फलक आणि गतिरोधक (स्पीड ब्रेकर) तातडीने बसवण्यात यावेत.,Roads,mr,Medium,Umred,False
+90,कॅनॉल शेजारच्या रस्त्याला संरक्षक कठडा नसल्याने वाहने कालव्यात कोसळण्याचा मोठा धोका आहे.,Roads,mr,High,Kuhi,False
+91,मुख्य चौकातील नाल्यावरील स्लॅब तुटला असून कोणताही फलक न लावल्याने अपघात होत आहेत.,Roads,mr,High,Bhiwapur,False
+92,शेजारच्या गावाला जोडणारा पांदण रस्ता कच्चा असून खडी बाहेर आल्याने पंक्चर होतात.,Roads,mr,Low,Nagpur Rural,False
+93,वळण रस्त्यावर दिशादर्शक फलक व रिफ्लेक्टर नसल्याने रात्रीच्या वेळी वाहनचालकांचा गोंधळ होतो.,Roads,mr,Low,Hingna,False
+94,डोंगर पायथ्याशी दरड कोसळल्याने पाड्याकडे जाणारा रस्ता बंद झाला असून दगड हटवावेत.,Roads,mr,High,Kamptee,False
+95,रस्त्याचे खडीकरण करून ठेकेदार काम सोडून पळून गेला असून बारीक खडीमुळे दुचाकी घसरत आहेत.,Roads,mr,Medium,Katol,False
+96,वादळामुळे महामार्गावर मोठे झाड उन्मळून पडल्याने वाहतूक आणि रुग्णवाहिका अडकून पडली आहे.,Roads,mr,High,Narkhed,False
+97,रस्त्याच्या कडेला पादचाऱ्यांसाठी रस्ता नसल्याने विद्यार्थ्यांना धोकादायक प्रवास करावा लागतो.,Roads,mr,Medium,Savner,False
+98,पावसाळ्यात रपट्यावरून पाणी वाहत असल्याने आठवडाभर गावातील मुले शाळेत जाऊ शकत नाहीत.,Roads,mr,High,Kalameshwar,False
+99,रस्ता रुंदीकरणात नाल्या तोडल्यामुळे पावसाचे पाणी लोकांच्या घरांमध्ये शिरत आहे.,Roads,mr,Medium,Ramtek,False
+100,मागासवर्गीय वस्तीतील अंतर्गत रस्त्याचे खडीकरण आणि काँक्रीटीकरण अजूनही प्रलंबित आहे.,Roads,mr,Low,Mauda,False
+101,गांव को मुख्य मार्ग से जोड़ने वाली डामर सड़क पूरी तरह टूट चुकी है और गड्ढों में तब्दील हो गई है।,Roads,hi,High,Parseoni,False
+102,बरसात में नाले की पुलिया बह जाने से गांव का संपर्क तहसील मुख्यालय से कट गया है।,Roads,hi,High,Umred,False
+103,"खेतों को जाने वाले कच्चे रास्ते में दलदल हो गया है, ट्रैक्टर भी नहीं निकल पा रहे।",Roads,hi,Medium,Kuhi,False
+104,"सड़क खराब होने के कारण रोडवेज बस ने गांव आना बंद कर दिया है, छात्रों को परेशानी है।",Roads,hi,High,Bhiwapur,False
+105,गांव की मुख्य गली में बना सीसी रोड जगह-जगह से धंस गया है और सरिया बाहर आ गया है।,Roads,hi,Medium,Nagpur Rural,False
+106,कच्चे रास्ते पर धूल उड़ने से आसपास के घरों में सांस के मरीजों को भारी तकलीफ हो रही है।,Roads,hi,Low,Hingna,False
+107,"गांव के प्रवेश द्वार पर पानी भरने से झील जैसा नजारा बन जाता है, पैदल चलना मुश्किल है।",Roads,hi,Medium,Kamptee,False
+108,भारी ट्रकों की आवाजाही से प्रधानमंत्री ग्राम सड़क योजना की सड़क छह महीने में ही उखड़ गई।,Roads,hi,Medium,Katol,False
+109,"स्कूल के पास वाहन तेज गति से दौड़ते हैं, बच्चों की सुरक्षा हेतु स्पीड ब्रेकर बनाए जाएं।",Roads,hi,Medium,Narkhed,False
+110,नहर की पटरी वाली सड़क पर रेलिंग नहीं होने से रात में गाड़ियां नहर में गिरने का अंदेशा है।,Roads,hi,High,Savner,False
+111,"पुलिया का स्लैब टूट गया है और गहरा गड्ढा बन गया है, कभी भी बड़ा हादसा हो सकता है।",Roads,hi,High,Kalameshwar,False
+112,संपर्क मार्ग पर नुकीले पत्थर बिखरे पड़े हैं जिससे आए दिन मोटरसाइकिल के टायर फट रहे हैं।,Roads,hi,Low,Ramtek,False
+113,"अंधे मोड़ पर कोई साइन बोर्ड या रिफ्लेक्टर नहीं लगा है, दुर्घटनाएं आम हो गई हैं।",Roads,hi,Low,Mauda,False
+114,"पहाड़ी रास्ते पर भारी मलबा गिरने से रास्ता बंद हो गया है, जेसीबी भेजकर साफ कराएं।",Roads,hi,High,Parseoni,False
+115,"ठेकेदार ने सड़क की गिट्टी डालकर छोड़ दी है, डाामरीकरण का काम छह महीने से बंद है।",Roads,hi,Medium,Umred,False
+116,तूफान से पुराना नीम का पेड़ मुख्य मार्ग पर गिर गया है जिससे रास्ता अवरुद्ध है।,Roads,hi,High,Kuhi,False
+117,सड़क के किनारे पटरी न होने से पैदल चलने वाले राहगीर दुर्घटना का शिकार हो रहे हैं।,Roads,hi,Medium,Bhiwapur,False
+118,हल्की बारिश में ही रपटा डूब जाता है जिससे दूध और सब्जी उत्पादक बाजार नहीं जा पाते।,Roads,hi,High,Nagpur Rural,False
+119,सड़क निर्माण के दौरान पानी की निकासी का ध्यान नहीं रखा गया जिससे जलभराव हो रहा है।,Roads,hi,Medium,Hingna,False
+120,"नई बस्ती में अभी तक खड़ंजा या नाली नहीं बनी है, बरसात में घरों से निकलना दूभर है।",Roads,hi,Low,Kamptee,False
+121,Zilla Parishad primary school classroom roof leaking badly during classes in monsoon.,Education,en,High,Katol,False
+122,No mathematics or science teacher posted in village high school for last eight months.,Education,en,High,Narkhed,False
+123,"Girls toilet in school is broken, unusable and without water, causing girls to drop out.",Education,en,High,Savner,False
+124,"Anganwadi centre building is dilapidated with cracked walls, dangerous for toddlers.",Education,en,High,Kalameshwar,False
+125,School has no electricity connection and children sit in sweltering heat during summer.,Education,en,Medium,Ramtek,False
+126,"Desks and benches broken, primary school children forced to sit on damp floor.",Education,en,Medium,Mauda,False
+127,Midday meal quality is substandard and grain stored in damp room with insects.,Education,en,High,Parseoni,False
+128,Computer laboratory has 10 computers but none work due to lack of power backup.,Education,en,Low,Umred,False
+129,"School compound wall collapsed, stray cattle and dogs entering school premises.",Education,en,Medium,Kuhi,False
+130,Library room has no books or study material for competitive exam preparation.,Education,en,Low,Bhiwapur,False
+131,"Playground is full of thorns, stones and wild shrubs, no sports facility available.",Education,en,Low,Nagpur Rural,False
+132,Special educator not assigned for children with disabilities in the cluster.,Education,en,Medium,Hingna,False
+133,"Drinking water facility in school is non-potable, borewell water has foul smell.",Education,en,High,Kamptee,False
+134,"Single teacher managing five classes simultaneously, academic performance suffering.",Education,en,High,Katol,False
+135,"School bell and PA system non-functional, no basic stationery provided.",Education,en,Low,Narkhed,False
+136,"Science laboratory lacks test tubes, chemicals and basic demonstration apparatus.",Education,en,Medium,Savner,False
+137,"Anganwadi helper post vacant for over a year, midday snack preparation delayed.",Education,en,Medium,Kalameshwar,False
+138,"Fans not working in classrooms, wiring burnt during short circuit.",Education,en,Medium,Ramtek,False
+139,Sports equipment sanctioned under Samagra Shiksha has not reached the school.,Education,en,Low,Mauda,False
+140,Rainwater enters classrooms due to low plinth level of the school building.,Education,en,High,Parseoni,False
+141,जिल्हा परिषद प्राथमिक शाळेचे छत पावसाळ्यात गळत असून विद्यार्थ्यांना वर्गात बसता येत नाही.,Education,mr,High,Umred,False
+142,गावातील माध्यमिक शाळेत गणित आणि इंग्रजी विषयाला गेल्या एका वर्षापासून शिक्षकच नाहीत.,Education,mr,High,Kuhi,False
+143,शाळेतील मुलींचे स्वतंत्र स्वच्छतागृह तुटलेले असून पाण्याची सोय नसल्याने मुली शाळा सोडत आहेत.,Education,mr,High,Bhiwapur,False
+144,अंगणवाडी इमारतीच्या भिंतींना मोठ्या भेगा पडल्या असून इमारत धोकादायक स्थितीत आहे.,Education,mr,High,Nagpur Rural,False
+145,शाळेत वीज पुरवठा नसल्याने उकाड्यामुळे चिमुकल्या विद्यार्थ्यांचे हाल होत आहेत.,Education,mr,Medium,Hingna,False
+146,शाळेतील बाकडी तुटलेली असून विद्यार्थ्यांना ओलसर जमिनीवर पोत्यावर बसावे लागत आहे.,Education,mr,Medium,Kamptee,False
+147,शालेय पोषण आहाराची (माध्यान्ह भोजन) गुणवत्ता अत्यंत निकृष्ट असून किडे निघत आहेत.,Education,mr,High,Katol,False
+148,डिजिटल स्कूलचे संगणक बंद पडले असून ऑपरेटर नसल्याने धूळ खात पडून आहेत.,Education,mr,Low,Narkhed,False
+149,शाळेची संरक्षक भिंत पडल्याने मोकाट जनावरे आणि कुत्रे थेट शाळेच्या आवारात शिरतात.,Education,mr,Medium,Savner,False
+150,शाळेच्या वाचनालयात कोणतीही स्पर्धा परीक्षेची पुस्तके व वर्तमानपत्रे उपलब्ध नाहीत.,Education,mr,Low,Kalameshwar,False
+151,शाळेच्या क्रीडांगणावर काटेरी झुडुपे व खड्डे असल्याने मुलांना खेळायला जागा नाही.,Education,mr,Low,Ramtek,False
+152,दिव्यांग विद्यार्थ्यांसाठी शाळेत रॅम्प किंवा विशेष शिक्षकाची सोय उपलब्ध नाही.,Education,mr,Medium,Mauda,False
+153,"शाळेतील विद्यार्थ्यांना पिण्यासाठी स्वच्छ पाण्याची सोय नाही, विहिरीचे अस्वच्छ पाणी प्यावे लागते.",Education,mr,High,Parseoni,False
+154,पहिली ते चौथीच्या चारही वर्गांना शिकवण्यासाठी फक्त एकच शिक्षक असल्याने अभ्यासाचे नुकसान होत आहे.,Education,mr,High,Umred,False
+155,शाळेत ब्लॅकबोर्ड आणि शैक्षणिक साहित्य नसल्याने अध्यापनात अडचणी येत आहेत.,Education,mr,Low,Kuhi,False
+156,विज्ञानाचे प्रयोग करण्यासाठी शाळेत प्रयोगशाळा किंवा साहित्याची कमतरता आहे.,Education,mr,Medium,Bhiwapur,False
+157,अंगणवाडी मदतनीस पद रिक्त असल्याने बालकांना वेळेवर खाऊ आणि पोषण आहार मिळत नाही.,Education,mr,Medium,Nagpur Rural,False
+158,"वर्गातील पंखे बंद आहेत, वीज जोडणीची वायर जळालेली असून दुरुस्ती झालेली नाही.",Education,mr,Medium,Hingna,False
+159,क्रीडा साहित्याचे अनुदान मंजूर होऊनही शाळेला अद्याप खेळ साहित्य मिळालेले नाही.,Education,mr,Low,Kamptee,False
+160,शाळेच्या अंगणात पाणी साचल्यामुळे वर्गखोल्यांमध्ये पाणी शिरून दप्तरे भिजतात.,Education,mr,High,Katol,False
+161,"प्राथमिक विद्यालय की छत से पानी टपक रहा है, बारिश में बच्चों को बैठना मुश्किल हो गया है।",Education,hi,High,Narkhed,False
+162,हाई स्कूल में गणित और विज्ञान के शिक्षक नहीं हैं जिससे बोर्ड परीक्षा की तैयारी प्रभावित हो रही है।,Education,hi,High,Savner,False
+163,"स्कूल में छात्राओं के लिए शौचालय चालू हालत में नहीं है, पानी का कनेक्शन तक नहीं है।",Education,hi,High,Kalameshwar,False
+164,"आंगनवाड़ी केंद्र का जर्जर कमरा कभी भी गिर सकता है, नन्हें बच्चों की जान को खतरा है।",Education,hi,High,Ramtek,False
+165,"कक्षाओं में पंखे नहीं चल रहे हैं, भीषण गर्मी में बच्चों की तबीयत खराब हो रही है।",Education,hi,Medium,Mauda,False
+166,"स्कूल में डेस्क-बेंच नहीं हैं, छात्र जमीन पर टाट-पट्टी बिछाकर बैठने को मजबूर हैं।",Education,hi,Medium,Parseoni,False
+167,मिड-डे मील में घटिया अनाज दिया जा रहा है और भोजन में स्वच्छता का बिल्कुल ध्यान नहीं रखा जाता।,Education,hi,High,Umred,False
+168,कंप्यूटर लैब में लगे सिस्टम ऑपरेटर न होने के कारण महीनों से ताले में बंद हैं।,Education,hi,Low,Kuhi,False
+169,स्कूल की बाउंड्री वॉल टूटी हुई है जिससे आवारा मवेशी परिसर में घूमते रहते हैं।,Education,hi,Medium,Bhiwapur,False
+170,पुस्तकालय में बच्चों के पढ़ने के लिए सामान्य ज्ञान और पाठ्यक्रम की नई किताबें नहीं हैं।,Education,hi,Low,Nagpur Rural,False
+171,"स्कूल के खेल मैदान में जंगली घास उग आई है, बच्चों के खेलने की कोई व्यवस्था नहीं।",Education,hi,Low,Hingna,False
+172,विशेष आवश्यकता वाले बच्चों के लिए स्कूल में रैंप और व्हीलचेयर की सुविधा नहीं है।,Education,hi,Medium,Kamptee,False
+173,स्कूल के वाटर कूलर का फिल्टर खराब है और बच्चे गंदा पानी पीने को विवश हैं।,Education,hi,High,Katol,False
+174,"पांच कक्षाओं के लिए सिर्फ एक शिक्षक तैनात हैं, पढ़ाई का स्तर लगातार गिर रहा है।",Education,hi,High,Narkhed,False
+175,कक्षाओं में ब्लैकबोर्ड टूट चुके हैं और चॉक-डस्टर तक उपलब्ध नहीं रहता।,Education,hi,Low,Savner,False
+176,"साइंस प्रैक्टिकल के लिए बेसिक उपकरण नहीं हैं, सिर्फ थ्योरी पढ़ाई जा रही है।",Education,hi,Medium,Kalameshwar,False
+177,"आंगनवाड़ी कार्यकत्री कई दिनों से अनुपस्थित रहती हैं, टीकाकरण की जानकारी नहीं मिलती।",Education,hi,Medium,Ramtek,False
+178,"शॉर्ट सर्किट के बाद क्लास की वायरिंग जल गई, बिजली विभाग ने ठीक नहीं किया।",Education,hi,Medium,Mauda,False
+179,"खेलकूद की किट अभी तक विद्यालय को प्राप्त नहीं हुई है, खेलकूद बंद है।",Education,hi,Low,Parseoni,False
+180,"बरसात में स्कूल के कमरों में पानी भर जाता है, किताबें और दस्तावेज खराब हो जाते हैं।",Education,hi,High,Umred,False
+181,Primary Health Centre (PHC) doctor is consistently absent during night emergencies.,Healthcare,en,High,Kuhi,False
+182,Anti-snake venom and anti-rabies vaccines not in stock at sub-centre despite snakebite cases.,Healthcare,en,High,Bhiwapur,False
+183,"108 ambulance took three hours to arrive, pregnant woman gave birth on the roadside.",Healthcare,en,High,Nagpur Rural,False
+184,"Basic medicines for fever, blood pressure and diabetes are completely out of stock.",Healthcare,en,High,Hingna,False
+185,Health sub-centre has been locked for two months because ANM nurse was transferred.,Healthcare,en,High,Kamptee,False
+186,"Dengue and viral fever spreading rapidly in village, immediate medical camp required.",Healthcare,en,High,Katol,False
+187,"Pathology lab testing machine broken, patients forced to travel 35 km to city for blood test.",Healthcare,en,Medium,Narkhed,False
+188,No female doctor or gynecologist available for maternity checkups in the entire taluka cluster.,Healthcare,en,High,Savner,False
+189,Vaccination drive for infants postponed three times due to refrigerator breakdown.,Healthcare,en,Medium,Kalameshwar,False
+190,"PHC building has no backup generator, deliveries performed under mobile torchlight during blackout.",Healthcare,en,High,Ramtek,False
+191,"Expired medicines being distributed at the village health post, needs urgent probe.",Healthcare,en,High,Mauda,False
+192,No stretcher or wheelchair available at the entrance of the rural dispensary.,Healthcare,en,Low,Parseoni,False
+193,"Water supply cut off to the health centre toilet, patients facing severe unhygienic conditions.",Healthcare,en,Medium,Umred,False
+194,Malaria fogging and mosquito spraying has not been conducted before post-monsoon season.,Healthcare,en,Medium,Kuhi,False
+195,Tuberculosis patients not receiving monthly nutritional kit under government scheme.,Healthcare,en,Medium,Bhiwapur,False
+196,Health worker not conducting regular home visits for elderly bedridden patients.,Healthcare,en,Low,Nagpur Rural,False
+197,Bio-medical waste discarded openly behind the hospital building near cow shed.,Healthcare,en,High,Hingna,False
+198,Blood pressure monitor and pulse oximeter at the wellness centre are broken.,Healthcare,en,Low,Kamptee,False
+199,"Dental chair non-functional for past two years, dentist sitting idle.",Healthcare,en,Low,Katol,False
+200,Lack of snakebite awareness posters or emergency contact numbers at panchayat hall.,Healthcare,en,Low,Narkhed,False
+201,"प्राथमिक आरोग्य केंद्रात (PHC) रात्रीच्या वेळी डॉक्टर हजर नसतात, आणीबाणीत रुग्ण दगावतात.",Healthcare,mr,High,Savner,False
+202,"उपकेंद्रात सर्पदंशाचे इंजेक्शन (अँटी व्हेनम) आणि रेबीजची लस उपलब्ध नाही, तातडीने पुरवठा करा.",Healthcare,mr,High,Kalameshwar,False
+203,१०८ रुग्णवाहिका वेळेवर न आल्यामुळे प्रसूतीसाठी निघालेल्या महिलेचे रस्त्यातच बाळंतपण झाले.,Healthcare,mr,High,Ramtek,False
+204,"आरोग्य केंद्रात ताप, खोकला, रक्तदाब आणि मधुमेहाच्या गोळ्यांचा खडखडाट असून औषधे नाहीत.",Healthcare,mr,High,Mauda,False
+205,आरोग्य उपकेंद्र गेल्या दोन महिन्यांपासून कुलूपबंद असून नर्सची बदली झाल्याने उपचार बंद आहेत.,Healthcare,mr,High,Parseoni,False
+206,गावात डेंग्यू आणि चिकुनगुनियाची साथ पसरली असून आरोग्य विभागाने तातडीने वैद्यकीय शिबीर लावावे.,Healthcare,mr,High,Umred,False
+207,रक्त तपासणीचे यंत्र बंद पडल्याने साध्या रक्ताच्या तपासणीसाठी तालुक्याला ३० किमी जावे लागते.,Healthcare,mr,Medium,Kuhi,False
+208,गरोदर मातांची तपासणी करण्यासाठी स्त्रीरोगतज्ज्ञ किंवा महिला डॉक्टर उपलब्ध नाहीत.,Healthcare,mr,High,Bhiwapur,False
+209,लस साठवणुकीचा फ्रिज बंद पडल्याने बालकांचे नियमित लसीकरण महिनाभरापासून रखडले आहे.,Healthcare,mr,Medium,Nagpur Rural,False
+210,आरोग्य केंद्रात जनरेटर नसल्याने रात्री भारनियमनात मेणबत्ती आणि टॉर्चच्या प्रकाशात प्रसूती करावी लागते.,Healthcare,mr,High,Hingna,False
+211,आरोग्य उपकेंद्रात मुदत संपलेली (एक्स्पायरी) औषधे वाटल्याचा प्रकार उघडकीस आला आहे.,Healthcare,mr,High,Kamptee,False
+212,रुग्णालयात वृद्ध आणि गंभीर रुग्णांसाठी व्हीलचेअर किंवा स्ट्रेचरची सुविधा उपलब्ध नाही.,Healthcare,mr,Low,Katol,False
+213,दवाखान्यातील स्वच्छतागृहात पाण्याची सोय नसल्याने रुग्णांची अत्यंत गैरसोय होत आहे.,Healthcare,mr,Medium,Narkhed,False
+214,डासांचा प्रादुर्भाव वाढूनही ग्रामपंचायत आणि आरोग्य विभागाने धूर फवारणी केलेली नाही.,Healthcare,mr,Medium,Savner,False
+215,क्षयरोग (टीबी) रुग्णांना मिळणारा पोषण आहार आणि आर्थिक मदत अनेक महिन्यांपासून मिळालेली नाही.,Healthcare,mr,Medium,Kalameshwar,False
+216,आशा स्वयंसेविका आणि आरोग्य सेवक घराघरांत येऊन आजारी लोकांची विचारपूस करत नाहीत.,Healthcare,mr,Low,Ramtek,False
+217,रुग्णालयातील सुया आणि जैविक कचरा उघड्यावर फेकला जात असल्याने जनावरांना धोका आहे.,Healthcare,mr,High,Mauda,False
+218,आरोग्य वर्धिनी केंद्रातील बीपी मशीन आणि थर्मामीटर नादुरुस्त झाले आहेत.,Healthcare,mr,Low,Parseoni,False
+219,दंतचिकित्सक आहेत पण दातांचे युनिट बंद असल्याने रुग्णांना खाजगी दवाखान्यात जावे लागते.,Healthcare,mr,Low,Umred,False
+220,आरोग्य केंद्राबाहेर आपत्कालीन रुग्णवाहिकेचा नंबर आणि कर्तव्यावरील डॉक्टरांचा तक्ता नाही.,Healthcare,mr,Low,Kuhi,False
+221,"प्राथमिक स्वास्थ्य केंद्र पर रात में कोई डॉक्टर मौजूद नहीं रहता, आपातकाल में मरीज तड़पते हैं।",Healthcare,hi,High,Bhiwapur,False
+222,सांप के काटने की दवा (एंटी-वेनम) और कुत्ते के काटने का टीका अस्पताल में उपलब्ध नहीं है।,Healthcare,hi,High,Nagpur Rural,False
+223,"१०८ एंबुलेंस को फोन करने पर दो घंटे बाद भी गाड़ी नहीं पहुंची, मरीज की हालत नाजुक है।",Healthcare,hi,High,Hingna,False
+224,"अस्पताल में बुखार, दर्द और बीपी की बुनियादी दवाइयां खत्म हैं, बाहर से खरीदनी पड़ रही हैं।",Healthcare,hi,High,Kamptee,False
+225,स्वास्थ्य उपकेंद्र में महीनों से ताला लगा है क्योंकि एएनएम का तबादला हो गया है।,Healthcare,hi,High,Katol,False
+226,"गांव में डेंगू और मलेरिया का प्रकोप फैल गया है, तुरंत मेडिकल टीम और कैंप भेजा जाए।",Healthcare,hi,High,Narkhed,False
+227,"खून और पेशाब की जांच की मशीन खराब पड़ी है, जांच के लिए शहर जाना पड़ता है।",Healthcare,hi,Medium,Savner,False
+228,गर्भवती महिलाओं की डिलीवरी के लिए महिला चिकित्सक या प्रशिक्षित दाई की व्यवस्था नहीं है।,Healthcare,hi,High,Kalameshwar,False
+229,वैक्सीन रखने वाला डीप फ्रीजर खराब होने से बच्चों का नियमित टीकाकरण रुक गया है।,Healthcare,hi,Medium,Ramtek,False
+230,"बिजली कटने पर अस्पताल में अंधेरा छा जाता है, इनवर्टर की बैटरी खराब हो चुकी है।",Healthcare,hi,High,Mauda,False
+231,"अस्पताल में एक्सपायरी डेट की दवाएं बांटी जा रही हैं, इसकी जांच होनी चाहिए।",Healthcare,hi,High,Parseoni,False
+232,बुजुर्ग मरीजों को अंदर ले जाने के लिए स्ट्रेचर या व्हीलचेयर तक नहीं है।,Healthcare,hi,Low,Umred,False
+233,अस्पताल के बाथरूम में नल सूखा पड़ा है जिससे गंदगी और बदबू का आलम है।,Healthcare,hi,Medium,Kuhi,False
+234,मच्छरों को मारने के लिए कीटनाशक दवा का छिड़काव महीनों से गांव में नहीं हुआ।,Healthcare,hi,Medium,Bhiwapur,False
+235,टीबी के मरीजों को पोषण योजना का पैसा पिछले तीन महीने से बैंक खाते में नहीं आया।,Healthcare,hi,Medium,Nagpur Rural,False
+236,"स्वास्थ्य कार्यकर्ता गांवों का दौरा नहीं करते, स्वास्थ्य योजनाओं का प्रचार नहीं होता।",Healthcare,hi,Low,Hingna,False
+237,अस्पताल का बायोमेडिकल कचरा खुले में फेंका जा रहा है जिससे संक्रमण का खतरा है।,Healthcare,hi,High,Kamptee,False
+238,"हेल्थ सेंटर की बीपी नापने की मशीन गलत रीडिंग दे रही है, नई मशीन दी जाए।",Healthcare,hi,Low,Katol,False
+239,दांतों के डॉक्टर आते हैं पर औजार न होने से सिर्फ दवा लिखकर लौटा देते हैं।,Healthcare,hi,Low,Narkhed,False
+240,इमरजेंसी बोर्ड पर डॉक्टरों की ड्यूटी का चार्ट और फोन नंबर नहीं लिखा है।,Healthcare,hi,Low,Savner,False
+241,Open drainage gutters overflowing and stagnant sewage water entering residential courtyards.,Sanitation,en,High,Kalameshwar,False
+242,Massive garbage dump created at village entrance emitting unbearable stench and flies.,Sanitation,en,High,Ramtek,False
+243,"Public community toilet block is completely choked, dirty and abandoned without water.",Sanitation,en,High,Mauda,False
+244,"Solid waste collection vehicle does not come to interior bastis, villagers dump waste in open.",Sanitation,en,Medium,Parseoni,False
+245,"Dead animal carcass left near public well for three days, no panchayat worker cleaning it.",Sanitation,en,High,Umred,False
+246,"Plastic waste and polythene choking village stormwater nullah, causing flood risk.",Sanitation,en,Medium,Kuhi,False
+247,Lack of dustbins in weekly village market leads to rotten vegetables rotting on roads.,Sanitation,en,Low,Bhiwapur,False
+248,"Septic tank of community toilet leaking into adjacent farm, destroying vegetable crop.",Sanitation,en,High,Nagpur Rural,False
+249,"Panchayat has not employed sanitation workers, sweeping done once a month only.",Sanitation,en,Medium,Hingna,False
+250,"Public urinals constructed under Swachh Bharat have no roof, door or water tap.",Sanitation,en,Medium,Kamptee,False
+251,"Mosquito breeding in stagnant puddles across the village, foul odor making living difficult.",Sanitation,en,Medium,Katol,False
+252,Biogas plant installed for waste treatment has leaked slurry into the village lane.,Sanitation,en,Medium,Narkhed,False
+253,Open defecation rampant near river bank because individual toilets lack soak pits.,Sanitation,en,High,Savner,False
+254,Gram panchayat tractor for waste transport has broken axle and is parked for months.,Sanitation,en,Low,Kalameshwar,False
+255,Sanitary napkin disposal mechanism absent in school and public toilets.,Sanitation,en,Medium,Ramtek,False
+256,Drain cleaning silt left piled up on both sides of road for weeks without disposal.,Sanitation,en,Medium,Mauda,False
+257,"Cattle dung heaps occupying half the village street, spreading worms and flies.",Sanitation,en,Low,Parseoni,False
+258,Crematorium ground has overgrown weeds and no proper waste bins or cleaning staff.,Sanitation,en,Low,Umred,False
+259,Industrial effluent tanker illegally discharging toxic chemical wastewater into village drain.,Sanitation,en,High,Kuhi,False
+260,"No door on ladies public toilet chamber, total lack of privacy and dignity.",Sanitation,en,High,Bhiwapur,False
+261,गावातील उघडी गटारे तुंबली असून सांडपाणी थेट लोकांच्या घरांसमोर आणि अंगणात शिरत आहे.,Sanitation,mr,High,Nagpur Rural,False
+262,गावाच्या वेशीवर कचऱ्याचे मोठे ढीग साचले असून दुर्गंधीमुळे श्वास घेणे कठीण झाले आहे.,Sanitation,mr,High,Hingna,False
+263,"सार्वजनिक शौचालय ब्लॉक पूर्णपणे तुंबलेला, अस्वच्छ असून पाण्याची सोय नसल्याने कुलूप ठोकले आहे.",Sanitation,mr,High,Kamptee,False
+264,"ग्रामपंचायतीची घंटागाडी दलित वस्तीत कचरा संकलनासाठी येत नाही, कचरा रस्त्यावर फेकावा लागतो.",Sanitation,mr,Medium,Katol,False
+265,विहिरीजवळ मृत जनावर पडलेले असून तीन दिवसांपासून ग्रामपंचायतीने उचलले नाही.,Sanitation,mr,High,Narkhed,False
+266,गावातील मुख्य नाल्यात प्लॅस्टिक पिशव्या आणि कचरा अडकल्याने पावसाचे पाणी तुंबले आहे.,Sanitation,mr,Medium,Savner,False
+267,आठवडी बाजार भरणाऱ्या मैदानात कचराकुंड्या नसल्याने सडलेल्या भाज्या रस्त्यावर पडल्या आहेत.,Sanitation,mr,Low,Kalameshwar,False
+268,सार्वजनिक शौचालयाच्या सेप्टिक टाकीची गळती शेतात होऊन भाजीपाल्याचे पीक नासले आहे.,Sanitation,mr,High,Ramtek,False
+269,गावात सफाई कामगार वेळेवर येत नसून महिन्याभरातून एकदाच रस्त्यांची झाडलोट केली जाते.,Sanitation,mr,Medium,Mauda,False
+270,स्वच्छ भारत अंतर्गत बांधलेल्या मुतारीला दरवाजे आणि नळ नसल्याने ती निरुपयोगी झाली आहे.,Sanitation,mr,Medium,Parseoni,False
+271,सांडपाणी साचल्यामुळे डासांचा प्रचंड प्रादुर्भाव झाला असून आजारपण वाढले आहे.,Sanitation,mr,Medium,Umred,False
+272,बायोगॅस प्रकल्पाची स्लरी गळती होऊन गावातील रस्त्यावर घाण पसरली आहे.,Sanitation,mr,Medium,Kuhi,False
+273,घरोघरी शौचालय बांधले तरी शोषखड्डा न दिल्याने नदीकाठी उघड्यावर शौचास जावे लागते.,Sanitation,mr,High,Bhiwapur,False
+274,कचरा वाहून नेणारा ग्रामपंचायतीचा ट्रॅक्टर नादुरुस्त असल्याने कचरा उचलणे बंद झाले आहे.,Sanitation,mr,Low,Nagpur Rural,False
+275,शाळा आणि सार्वजनिक शौचालयात सॅनिटरी नॅपकिन विल्हेवाट लावण्यासाठी इन्सिनरेटर नाही.,Sanitation,mr,Medium,Hingna,False
+276,गटारातील गाळ काढून रस्त्याच्या दुतर्फा आठवडाभर तसाच ठेवल्याने दुर्गंधी सुटली आहे.,Sanitation,mr,Medium,Kamptee,False
+277,रस्त्यावर शेणाचे ढीग साचल्याने रस्ता अरुंद झाला असून दुर्गंधी आणि माशांचा त्रास होतो.,Sanitation,mr,Low,Katol,False
+278,गावातील स्मशानभूमीत झाडेझुडुपे माजली असून कचरा टाकण्याची कोणतीही सोय नाही.,Sanitation,mr,Low,Narkhed,False
+279,एमआयडीसीतील टँकरने गावातील नाल्यात रासायनिक सांडपाणी सोडल्याने पाण्याचा रंग बदलला आहे.,Sanitation,mr,High,Savner,False
+280,महिलांच्या सार्वजनिक शौचालयाची कडी आणि दरवाजा तुटल्यामुळे महिलांना वापरता येत नाही.,Sanitation,mr,High,Kalameshwar,False
+281,गांव की नालियां जाम होने से गंदा नाबदान का पानी सड़कों और घरों के सामने बह रहा है।,Sanitation,hi,High,Ramtek,False
+282,"गांव के मुख्य रास्ते पर कचरे का पहाड़ बन गया है, बदबू से वहां से गुजरना दूभर है।",Sanitation,hi,High,Mauda,False
+283,"सामुदायिक शौचालय पूरी तरह गंदगी से भरा है, नल में पानी नहीं है और ताला लटका है।",Sanitation,hi,High,Parseoni,False
+284,कूड़ा उठाने वाली गाड़ी अंदर की गलियों में नहीं जाती जिससे लोग खुले में कचरा फेंकते हैं।,Sanitation,hi,Medium,Umred,False
+285,"पीने के कुएं के पास मरा हुआ मवेशी पड़ा है, दुर्गंध फैल रही है और कोई उठाने नहीं आया।",Sanitation,hi,High,Kuhi,False
+286,"प्लास्टिक कचरे की वजह से बरसाती नाला चोक हो गया है, पानी ओवरफ्लो होकर घरों में जा रहा।",Sanitation,hi,Medium,Bhiwapur,False
+287,"बाजार स्थल पर डस्टबिन नहीं रखे गए हैं, सड़ी हुई सब्जियां वहीं सड़कर कीचड़ बना रही हैं।",Sanitation,hi,Low,Nagpur Rural,False
+288,"शौचालय के सोखता गड्ढे से गंदा पानी रिसकर पड़ोस के खेत में जा रहा है, फसल खराब हो रही।",Sanitation,hi,High,Hingna,False
+289,"सफाई कर्मचारी नियमित रूप से झाड़ू लगाने नहीं आते, गलियों में धूल और कूड़ा बिखरा है।",Sanitation,hi,Medium,Kamptee,False
+290,स्वच्छ भारत मिशन का यूरिनल बिना दरवाजे और बिना पानी के बेकार पड़ा हुआ है।,Sanitation,hi,Medium,Katol,False
+291,"नालियों का पानी रुकने से मच्छरों की भरमार है, मलेरिया और डेंगू का खतरा मंडरा रहा है।",Sanitation,hi,Medium,Narkhed,False
+292,गोबर गैस प्लांट की नाली टूटने से गंदगी सीधे सड़क पर बह रही है।,Sanitation,hi,Medium,Savner,False
+293,गांव में व्यक्तिगत शौचालयों के गड्ढे भर गए हैं और खाली कराने का कोई साधन नहीं है।,Sanitation,hi,High,Kalameshwar,False
+294,"कचरा फेंकने वाली ट्राली का पहिया पंचर है, पंद्रह दिन से कचरा नहीं उठा।",Sanitation,hi,Low,Ramtek,False
+295,स्कूल और सार्वजनिक स्थानों पर महिलाओं के लिए सेनेटरी पैड निस्तारण की मशीन नहीं है।,Sanitation,hi,Medium,Mauda,False
+296,नाली की सफाई के बाद निकाला गया कीचड़ सड़क पर ही छोड़ दिया गया जो सूखकर उड़ रहा है।,Sanitation,hi,Medium,Parseoni,False
+297,रास्ते में गोबर के ढेर लगे हैं जिससे निकलने में दिक्कत होती है और बदबू आती है।,Sanitation,hi,Low,Umred,False
+298,"श्मशान घाट पर साफ-सफाई की कोई व्यवस्था नहीं है, चारों तरफ गंदगी फैली रहती है।",Sanitation,hi,Low,Kuhi,False
+299,पास की फैक्ट्री का जहरीला केमिकल नाले में बहाया जा रहा है जिससे मवेशी बीमार हो रहे।,Sanitation,hi,High,Bhiwapur,False
+300,महिलाओं के सार्वजनिक शौचालय का दरवाजा टूटा हुआ है जिससे महिलाएं उसका उपयोग नहीं कर पा रहीं।,Sanitation,hi,High,Nagpur Rural,False
+301,"Distribution transformer (DP) burnt down three days ago, leaving entire village in total darkness.",Electricity,en,High,Hingna,False
+302,Extreme low voltage burning agricultural pumpsets and home refrigerators continuously.,Electricity,en,High,Kamptee,False
+303,High tension 11KV wire snapped and hanging dangerously low over the village playground.,Electricity,en,High,Katol,False
+304,Frequent unscheduled power cuts of 12 to 14 hours daily disrupting irrigation during sowing.,Electricity,en,High,Narkhed,False
+305,"Electric pole is heavily tilted towards a residential house, likely to collapse in rain.",Electricity,en,High,Savner,False
+306,Streetlights on the main road are broken and non-functional for past six months.,Electricity,en,Low,Kalameshwar,False
+307,"Agricultural electricity meter burned out, MSEDCL charging exorbitant estimated bills.",Electricity,en,Medium,Ramtek,False
+308,Electricity substation staff not answering emergency call phone during power failure.,Electricity,en,Medium,Mauda,False
+309,"Open fuse box on DP pole within easy reach of cattle, sparking during windy conditions.",Electricity,en,High,Parseoni,False
+310,"Three-phase power supplied only for 4 hours at night, making daytime farm irrigation impossible.",Electricity,en,Medium,Umred,False
+311,Solar street lights installed under government scheme stopped working due to stolen batteries.,Electricity,en,Medium,Kuhi,False
+312,"Lightning strike damaged village feeder line, power cut for 48 hours without restoration.",Electricity,en,High,Bhiwapur,False
+313,Sparks emitting continuously from transformer oil leak near the weekly vegetable market.,Electricity,en,High,Nagpur Rural,False
+314,New electric connection application for tubewell pending with power board for two years.,Electricity,en,Low,Hingna,False
+315,Voltage fluctuation damaged computers and printer in Gram Panchayat office.,Electricity,en,Medium,Kamptee,False
+316,Loose hanging wires across farm boundaries creating electric shock hazard for bullocks.,Electricity,en,High,Katol,False
+317,"Electricity bill counters far away, villagers forced to lose daily wage to pay bills in cash.",Electricity,en,Low,Narkhed,False
+318,"Phase imbalance causing single phase in half the village, fans running at snail speed.",Electricity,en,Medium,Savner,False
+319,"Insulator on high tension line cracked, producing loud humming sound and frequent tripping.",Electricity,en,Medium,Kalameshwar,False
+320,Overloaded DP tripping every ten minutes in the evening peak hours.,Electricity,en,High,Ramtek,False
+321,गावातील वीज ट्रान्सफॉर्मर (डीपी) जळून खाक झाला असून गेल्या चार दिवसांपासून संपूर्ण गाव अंधारात आहे.,Electricity,mr,High,Mauda,False
+322,अतिशय कमी दाबाने (लो व्होल्टेज) वीज येत असल्याने शेतातील पाण्याच्या मोटारी जळून लाखो रुपयांचे नुकसान झाले.,Electricity,mr,High,Parseoni,False
+323,११ केव्हीची उच्च दाबाची वीज तार तुटून रस्त्यावर लोबकळत असून कधीही मोठा अपघात होऊ शकतो.,Electricity,mr,High,Umred,False
+324,पिकांना पाणी देण्याच्या काळात दररोज १२ ते १४ तास अघोषित भारनियमन केले जात आहे.,Electricity,mr,High,Kuhi,False
+325,विजेचा सिमेंटचा खांब घराच्या दिशेने वाकला असून वादळी पावसात घरावर कोसळण्याची भीती आहे.,Electricity,mr,High,Bhiwapur,False
+326,गावातील मुख्य रस्त्यावरील सर्व पथदिवे (स्ट्रीट लाईट) गेल्या सहा महिन्यांपासून बंद आहेत.,Electricity,mr,Low,Nagpur Rural,False
+327,शेतीपंपाचा मीटर जळून गेला तरी महावितरणने भरमसाठ अंदाजे बिल पाठवले आहे.,Electricity,mr,Medium,Hingna,False
+328,वीज उपकेंद्रात फोन लावला तरी कर्मचारी फोन उचलत नाहीत किंवा उडवाउडवीची उत्तरे देतात.,Electricity,mr,Medium,Kamptee,False
+329,डीपीची फ्यूज पेटी उघडी असून गुरांना विजेचा शॉक लागण्याचा गंभीर धोका निर्माण झाला आहे.,Electricity,mr,High,Katol,False
+330,शेतकऱ्यांना शेतीसाठी फक्त रात्रीच्या वेळी ३ तास वीज दिली जात असल्याने शेतात साप-विंचवाचा धोका आहे.,Electricity,mr,Medium,Narkhed,False
+331,गावात बसवलेले सौर पथदिवे (सोलर लाईट) बॅटरी चोरीला गेल्यामुळे बंद पडले आहेत.,Electricity,mr,Medium,Savner,False
+332,विजांच्या कडकडाटाने वीज वाहिनी तुटल्यामुळे दोन दिवसांपासून पाणीपुरवठा आणि पिठाची गिरणी बंद आहे.,Electricity,mr,High,Kalameshwar,False
+333,ट्रान्सफॉर्मरमधून ऑईल गळती होत असून सातत्याने आगीच्या ठिणग्या उडत आहेत.,Electricity,mr,High,Ramtek,False
+334,विहिरीच्या नवीन वीज जोडणीसाठी डिमांड नोट भरून दोन वर्षे झाली तरी खांब व वायर मिळाली नाही.,Electricity,mr,Low,Mauda,False
+335,व्होल्टेजच्या चढउतारामुळे ग्रामपंचायतीचा संगणक आणि इनव्हर्टर जळून निकामी झाले आहे.,Electricity,mr,Medium,Parseoni,False
+336,शेत रस्त्यावरून जाणाऱ्या तारा खाली आल्याने ऊस भरलेल्या वाहनाला शॉक लागण्याची शक्यता आहे.,Electricity,mr,High,Umred,False
+337,"वीज बिल भरण्यासाठी तालुक्याला जावे लागते, गावात बिल भरणा केंद्र सुरू करावे.",Electricity,mr,Low,Kuhi,False
+338,गावातील एका फेजचा वीज पुरवठा खंडित झाल्याने अर्ध्या गावात अंधार आणि पंखे बंद आहेत.,Electricity,mr,Medium,Bhiwapur,False
+339,उच्च दाबाच्या पोलवरील इन्सुलेटर फुटल्यामुळे वारंवार ट्रिपिंग होत असून वीजपुरवठा खंडित होतो.,Electricity,mr,Medium,Nagpur Rural,False
+340,ओव्हरलोडमुळे संध्याकाळी दर दहा मिनिटांनी डीपी उडते आणि गाव अंधारात जाते.,Electricity,mr,High,Hingna,False
+341,गांव का ट्रांसफार्मर फुक गया है और पूरा गांव पिछले तीन दिनों से घने अंधेरे में डूबा है।,Electricity,hi,High,Kamptee,False
+342,इतना कम वोल्टेज आ रहा है कि पंखे तक नहीं घूम रहे और पानी की मोटरें जल रही हैं।,Electricity,hi,High,Katol,False
+343,"हाई टेंशन ११ हजार वोल्ट का तार टूटकर जमीन के पास झूल रहा है, कभी भी जानलेवा हादसा हो सकता है।",Electricity,hi,High,Narkhed,False
+344,"फसल की सिंचाई के समय दिन में १२-१२ घंटे की बिजली कटौती की जा रही है, फसल सूख रही है।",Electricity,hi,High,Savner,False
+345,"बिजली का खंभा बीच से चटक कर एक मकान की छत की तरफ झुक गया है, कभी भी गिर सकता है।",Electricity,hi,High,Kalameshwar,False
+346,"गांव की गलियों की सभी स्ट्रीट लाइटें खराब हैं, रात में महिलाओं का निकलना मुश्किल है।",Electricity,hi,Low,Ramtek,False
+347,ट्यूबवेल का मीटर खराब पड़ा है और बिजली विभाग मनमाना भारी बिल भेज रहा है।,Electricity,hi,Medium,Mauda,False
+348,"बिजली सबस्टेशन पर कोई शिकायत सुनने वाला नहीं है, नंबर हमेशा व्यस्त या बंद आता है।",Electricity,hi,Medium,Parseoni,False
+349,ट्रांसफार्मर की खुली कटिया और नंगे तार से आए दिन आवारा पशुओं को करंट लग रहा है।,Electricity,hi,High,Umred,False
+350,"किसानों को केवल रात में २ घंटे थ्री-फेज बिजली मिल रही है, रात में खेतों में सांपों का खतरा रहता है।",Electricity,hi,Medium,Kuhi,False
+351,गांव में लगी सोलर लाइटों की बैटरी चोरी हो गई है और खंभे शोपीस बनकर रह गए हैं।,Electricity,hi,Medium,Bhiwapur,False
+352,"आंधी-तूफान में तार टूट जाने से ४८ घंटे से बिजली गुल है, आटा चक्की और नलकूप बंद हैं।",Electricity,hi,High,Nagpur Rural,False
+353,ट्रांसफार्मर से तेल का रिसाव हो रहा है और भयानक चिंगारियां निकल रही हैं।,Electricity,hi,High,Hingna,False
+354,"नया बिजली कनेक्शन लेने के लिए साल भर से विभाग के चक्कर काट रहे हैं, कोई सुनवाई नहीं।",Electricity,hi,Low,Kamptee,False
+355,"अचानक हाई वोल्टेज आने से गांव के दर्जनों टीवी, फ्रिज और पंखे जलकर खाक हो गए।",Electricity,hi,Medium,Katol,False
+356,खेतों के ऊपर से गुजर रहे ढीले तार कंबाइन हार्वेस्टर और ट्रैक्टर से टकरा सकते हैं।,Electricity,hi,High,Narkhed,False
+357,"बिजली बिल जमा करने के लिए तहसील मुख्यालय जाना पड़ता है, गांव में सीएससी पर व्यवस्था की जाए।",Electricity,hi,Low,Savner,False
+358,सिंगल फेज उड़ने की वजह से गांव के एक हिस्से में लाइट है और बाकी हिस्से में अंधेरा।,Electricity,hi,Medium,Kalameshwar,False
+359,खंभे का इंसुलेटर खराब होने से लगातार स्पार्किंग होती है और ट्रिपिंग की समस्या बनी रहती है।,Electricity,hi,Medium,Ramtek,False
+360,लोड बढ़ने पर शाम होते ही ट्रांसफार्मर ट्रिप हो जाता है और बच्चे पढ़ाई नहीं कर पाते।,Electricity,hi,High,Mauda,False
+361,"नमस्कार साहेब, आमच्या अर्जाचे काय झाले कृपया सांगा.",Uncertain,mr,Low,Parseoni,True
+362,"Hello, I want information regarding the scheme status.",Uncertain,en,Low,Umred,True
+363,"कृपया गांव के विकास कार्य में तेजी लाएं, बहुत धीमा काम चल रहा है.",Uncertain,hi,Low,Kuhi,True
+364,"ग्रामसेवकाची भेट होत नाही, सही करण्यासाठी दांडी मारतात.",Uncertain,mr,Low,Bhiwapur,True
+365,Officer was rude when I asked about my family pension document.,Uncertain,en,Low,Nagpur Rural,True
+366,"जय महाराष्ट्र, पुढच्या आठवड्यात ग्रामसभा आयोजित करावी ही विनंती.",Uncertain,mr,Low,Hingna,True
+367,Weather is very bad today and raining heavily in our taluka.,Uncertain,en,Low,Kamptee,True
+368,"सरपंच साहब काम नहीं करा रहे हैं, बजट का हिसाब दिया जाए.",Uncertain,hi,Low,Katol,True
+369,General request for financial help for my son's marriage.,Uncertain,en,Low,Narkhed,True
+370,"अतिक्रमण काढण्यासाठी अर्ज दिला होता, पुढे काहीच झाले नाही.",Uncertain,mr,Medium,Savner,True
